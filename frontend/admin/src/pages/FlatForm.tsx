@@ -218,21 +218,16 @@ export default function FlatForm() {
     if (file.size > 5 * 1024 * 1024)
       throw new Error("Image too large. Max size is 5MB.");
 
-    const { data } = await api.post("/upload", {
-      fileName: file.name,
-      contentType: file.type,
-    });
-
-    const s3Res = await fetch(data.data.presignedUrl, {
-      method: "PUT",
-      headers: { "Content-Type": file.type },
-      body: file,
-    });
-
-    if (!s3Res.ok)
-      throw new Error(`Upload to storage failed (${s3Res.status})`);
-
-    return data.data.publicUrl;
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('upload_preset', import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || 'hospitality_dev');
+    const res = await fetch(
+      `https://api.cloudinary.com/v1_1/${import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || 'r9v71tir'}/image/upload`,
+      { method: 'POST', body: formData },
+    );
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || 'Cloudinary upload failed');
+    return data.secure_url;
   };
 
   // ── Featured image upload (always adds to featuredImages, max 4 total) ──

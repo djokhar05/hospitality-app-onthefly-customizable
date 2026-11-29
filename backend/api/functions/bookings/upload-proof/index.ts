@@ -7,15 +7,15 @@ import { getDb } from '../../../lib/db';
 import { success, error, serverError, parseBody } from '../../../lib/responses';
 import { v4 as uuidv4 } from 'uuid';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
-import * as fs from 'fs';
 import * as path from 'path';
 import { notifyInfo } from '../../../lib/email';
+import { IS_CONFIGURED as IS_CLOUDINARY, uploadBase64Image } from '../../../lib/cloudinary';
 
 const IS_LOCAL = !process.env.AWS_EXECUTION_ENV;
 const UPLOADS_DIR = path.join(__dirname, '..', '..', '..', 'uploads', 'proofs');
-const s3 = IS_LOCAL ? null : new S3Client({ region: process.env.AWS_REGION || 'eu-west-2' });
-const BUCKET = process.env.IMAGES_BUCKET || `hospitality-images-${process.env.AWS_ACCOUNT_ID || '851725604758'}`;
-const CLOUDFRONT_URL = process.env.CLOUDFRONT_URL || 'https://d1x7l7l7l7l7l7.cloudfront.net';
+const s3 = IS_LOCAL ? null : new S3Client({ region: process.env.AWS_REGION });
+const BUCKET = process.env.IMAGES_BUCKET;
+const CLOUDFRONT_URL = process.env.CLOUDFRONT_URL;
 
 export const handler = async (event: any) => {
   try {

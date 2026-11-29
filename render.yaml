@@ -66,19 +66,17 @@ services:
       - key: ADMIN_URL
         value: https://hospitality-admin-dev.onrender.com
 
-      # ── Uploads ─────────────────────────────────────────────────
-      # Uses S3 for image uploads (configurable via env vars).
-      - key: AWS_EXECUTION_ENV
-        value: AWS_Lambda_nodejs20.x
+      # ── Cloudinary (free, persistent dev image storage) ─────────
+      # NOTE: AWS_EXECUTION_ENV intentionally unset — IS_LOCAL runs on Render
       - key: AWS_REGION
         value: eu-west-2
-      - key: IMAGES_BUCKET
-        value: your-company-images
       - key: STAGE
         value: dev
-      - key: AWS_ACCESS_KEY_ID
+      - key: CLOUDINARY_CLOUD_NAME
+        value: r9v71tir
+      - key: CLOUDINARY_API_KEY
         sync: false
-      - key: AWS_SECRET_ACCESS_KEY
+      - key: CLOUDINARY_API_SECRET
         sync: false
 
   # ── Admin SPA ──────────────────────────────────────────────────
@@ -93,6 +91,10 @@ services:
     envVars:
       - key: VITE_API_URL
         value: https://hospitality-api-dev.onrender.com/prod
+      - key: VITE_CLOUDINARY_CLOUD_NAME
+        value: r9v71tir
+      - key: VITE_CLOUDINARY_UPLOAD_PRESET
+        value: hospitality_dev
     routes:
       # SPA fallback so React Router deep links work on refresh
       - type: rewrite

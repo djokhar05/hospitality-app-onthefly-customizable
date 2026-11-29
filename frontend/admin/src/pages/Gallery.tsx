@@ -114,19 +114,19 @@ export default function Gallery() {
     }
     setUploading(true);
     try {
-      // 1. Request upload URL (presigned or local)
-      const { data: upRes } = await api.post('/upload', {
-        fileName: uploadFile.name,
-        contentType: uploadFile.type,
-      });
-      const { presignedUrl, publicUrl } = upRes.data;
+      // 1. Upload directly to Cloudinary (unsigned upload)
+      const formData = new FormData();
+      formData.append('file', uploadFile);
+      formData.append('upload_preset', import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || 'hospitality_dev');
+      const cloudRes = await fetch(
+        `https://api.cloudinary.com/v1_1/${import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || 'r9v71tir'}/image/upload`,
+        { method: 'POST', body: formData },
+      );
+      const cloudData = await cloudRes.json();
+      if (!cloudRes.ok) throw new Error(cloudData.error?.message || 'Cloudinary upload failed');
+      const publicUrl = cloudData.secure_url;
 
-      // 2. Upload the raw file to the presigned/local URL
-      await api.put(presignedUrl, uploadFile, {
-        headers: { 'Content-Type': uploadFile.type },
-      });
-
-      // 3. Create the gallery record
+      // 2. Create the gallery record
       await api.post('/gallery', {
         imageUrl: publicUrl,
         thumbnailUrl: publicUrl,

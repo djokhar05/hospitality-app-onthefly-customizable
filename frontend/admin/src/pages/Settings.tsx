@@ -106,19 +106,16 @@ export default function SettingsPage() {
 
     setUploadingImage(key);
     try {
-      const { data } = await api.post('/upload', {
-        fileName: file.name,
-        contentType: file.type,
-      });
-      const { presignedUrl, publicUrl } = data.data;
-      const response = await fetch(presignedUrl, {
-        method: 'PUT',
-        headers: { 'Content-Type': file.type },
-        body: file,
-      });
-      if (!response.ok) {
-        throw new Error(`Upload failed (${response.status})`);
-      }
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('upload_preset', import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || 'hospitality_dev');
+      const cloudRes = await fetch(
+        `https://api.cloudinary.com/v1_1/${import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || 'r9v71tir'}/image/upload`,
+        { method: 'POST', body: formData },
+      );
+      const cloudData = await cloudRes.json();
+      if (!cloudRes.ok) throw new Error(cloudData.error?.message || 'Cloudinary upload failed');
+      const publicUrl = cloudData.secure_url;
       update(key, publicUrl);
       showAlertModal('Image uploaded. Save settings to publish it.', 'success');
     } catch (err: unknown) {

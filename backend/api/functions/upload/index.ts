@@ -9,13 +9,17 @@ import { hasPermission } from '../../lib/auth';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { v4 as uuidv4 } from 'uuid';
+import { IS_CONFIGURED as IS_CLOUDINARY } from '../../lib/cloudinary';
 
-const s3 = new S3Client({ region: process.env.AWS_REGION || 'eu-west-2' });
-const BUCKET = process.env.IMAGES_BUCKET || `hospitality-images-${process.env.AWS_ACCOUNT_ID || '851725604758'}`;
-const CLOUDFRONT_URL = process.env.CLOUDFRONT_URL || 'https://yourcompany.com';
+const s3 = new S3Client({ region: process.env.AWS_REGION });
+
+// Cloudinary detection — if CLOUDINARY_CLOUD_NAME is set, use it
+const CLOUDINARY_CLOUD_NAME = process.env.CLOUDINARY_CLOUD_NAME;
+const BUCKET = process.env.IMAGES_BUCKET;
+const CLOUDFRONT_URL = process.env.CLOUDFRONT_URL;
 
 // Detect if we're running locally (no AWS Lambda execution env → no IAM credentials)
-const IS_LOCAL = !process.env.AWS_EXECUTION_ENV;
+const IS_LOCAL = !process.env.AWS_EXECUTION_ENV && !CLOUDINARY_CLOUD_NAME;
 
 // Use STAGE env var to separate dev/prod uploads. Default: 'dev' locally, 'prod' on Lambda.
 const STAGE = process.env.STAGE || (IS_LOCAL ? 'dev' : 'prod');
@@ -41,13 +45,23 @@ export const handler = async (event: any) => {
     const ext = body.fileName.split('.').pop() || 'jpg';
     const key = `${STAGE}/uploads/${uuidv4()}.${ext}`;
 
-    if (IS_LOCAL) {
-      // Local mode: the local dev server handles PUT /upload-local/{key} to save the file
-      // and serves the file back at GET /uploads/{key}
-      const host = event.headers?.host || 'localhost:3000';
+    if (IS_CLOUDINARY) {
+      // Cloudinary dev mode: return upload config (frontend uploads directly)
       return success({
-        presignedUrl: `http://${host}/upload-local/${key}`,
-        publicUrl: `http://${host}/uploads/${key}`,
+        cloudName: CLOUDINARY_CLOUD_NAME,
+        uploadPreset: process.env.CLOUDINARY_UPLOAD_PRESET || 'hospitality_dev',
+        publicUrl: `https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/image/upload/${key}`,
+        key,
+      });
+    }
+
+    if (IS_LOCAL) {
+      // Local mode: save to disk
+      const host = event.headers?.host || 'localhost:3000';
+      const proto = event.headers?.['x-forwarded-proto'] || event.headers?.['X-Forwarded-Proto'] || 'http';
+      return success({
+        presignedUrl: `${proto}://${host}/upload-local/${key}`,
+        publicUrl: `${proto}://${host}/uploads/${key}`,
         key,
       });
     }
