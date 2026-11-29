@@ -1,0 +1,8 @@
+
+  VITE v8.2.1  ready in 611 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: http://192.168.3.14:5173/  wlo1
+  ➜  Network: http://172.16.141.1:5173/  vmnet1
+  ➜  Network: http://172.16.98.1:5173/   vmnet8
+  ➜  Network: http://172.19.0.1:5173/    br-36f9ec334d17

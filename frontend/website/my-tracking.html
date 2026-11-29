@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1.0, shrink-to-fit=no"
+    />
+    <link href="images/favicon.png" rel="icon" />
+    <title>Track My Booking — Your Company</title>
+    <meta
+      name="description"
+      content="Track your booking at Your Company in Isolo, Lagos."
+    />
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="css/font-awesome/css/all.min.css"
+    />
+    <link rel="stylesheet" type="text/css" href="css/animate.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/swiper-bundle.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/glightbox.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/daterangepicker.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/stylesheet.css" />
+    <link rel="stylesheet" type="text/css" href="css/app.css" />
+  </head>
+  <body>
+    <div class="preloader">
+      <img src="images/loader.gif" alt="Loading..." />
+    </div>
+    <div id="main-wrapper">
+      <!-- Header -->
+      <header id="header" class="sticky-top-slide">
+        <nav
+          class="primary-menu navbar navbar-expand-lg bg-transparent border-bottom-0 text-3 fw-600 mt-3"
+        >
+          <div class="container">
+            <a class="logo" href="index.html"
+              ><img src="images/logo-lg.png" alt="Your Company"
+            /></a>
+            <div
+              id="header-nav"
+              class="collapse navbar-collapse justify-content-center"
+            >
+              <ul class="navbar-nav">
+                <li class="nav-item">
+                  <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="flats.html">Apartments</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="about.html">About</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="facilities.html">Facilities</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link active" href="my-tracking.html"
+                    >My Booking</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="testimonials.html">Reviews</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="faqs.html">FAQs</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="contact.html">Contact</a>
+                </li>
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#">More</a>
+                  <ul class="dropdown-menu">
+                    <li>
+                      <a class="dropdown-item" href="gallery.html">Gallery</a>
+                    </li>
+                    <li>
+                      <a class="dropdown-item" href="services.html">Services</a>
+                    </li>
+                    <!-- <li><a class="dropdown-item" href="blog.html">Blog</a></li> -->
+                  </ul>
+                </li>
+              </ul>
+            </div>
+            <a
+              href="booking.html"
+              class="btn btn-new btn-primary text-capitalize rounded-pill text-nowrap ms-auto"
+            >
+              <span class="btn-text"><span>Book Now</span></span>
+              <span class="btn-icon"
+                ><i class="fa-solid fa-arrow-right"></i
+              ></span>
+            </a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#header-nav"
+            >
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <!-- Page Header -->
+      <section class="page-header hero-wrap">
+        <div class="hero-mask bg-dark opacity-6"></div>
+        <div
+          class="hero-bg"
+          style="background-image: url(&quot;images/tracking-bg.jpg&quot;)"
+        ></div>
+        <div class="hero-content section d-flex align-items-center">
+          <div class="container text-center py-5">
+            <h1 class="heading-font-family text-15 fw-700 text-white mb-0">
+              Track My Booking
+            </h1>
+            <ul
+              class="breadcrumb d-inline-flex text-white bg-white bg-opacity-10 rounded-pill px-3 py-2 mt-3 mb-0"
+            >
+              <li><a href="index.html">Home</a></li>
+              <li class="active">My Booking</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div id="content" role="main" class="section">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-lg-8">
+              <!-- Step 1: Enter Booking Reference -->
+              <div id="trackRefStep">
+                <div class="booking-summary text-center">
+                  <div class="text-primary text-7 mb-3">
+                    <i class="fa-solid fa-magnifying-glass-location"></i>
+                  </div>
+                  <h3 class="heading-font-family text-7 fw-600 mb-2">
+                    Enter Your Booking Reference
+                  </h3>
+                  <p class="text-body-secondary mb-4">
+                    Enter the booking reference you received by email or
+                    WhatsApp (e.g., MCF-20260807-A3B2).
+                  </p>
+                  <form
+                    id="trackRefForm"
+                    class="mx-auto"
+                    style="max-width: 380px"
+                  >
+                    <div class="input-group mb-3">
+                      <input
+                        type="text"
+                        id="trackRefInput"
+                        class="form-control form-control-lg rounded-pill text-uppercase fw-600"
+                        placeholder="e.g. MCF-XXXXXXXX-XXXX"
+                        required
+                      />
+                      <button
+                        class="btn btn-primary rounded-pill ms-2 text-nowrap"
+                        type="submit"
+                      >
+                        Continue
+                      </button>
+                    </div>
+                    <div class="text-3 text-body-secondary">
+                      <i class="fa-solid fa-shield-halved me-2 text-primary"></i
+                      >We'll send a one-time code to the email on your booking.
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Step 2: OTP Entry -->
+              <div id="trackOtpStep" class="d-none">
+                <div class="booking-summary text-center">
+                  <div class="text-primary text-7 mb-3">
+                    <i class="fa-solid fa-shield-halved"></i>
+                  </div>
+                  <h3 class="heading-font-family text-7 fw-600 mb-2">
+                    Enter Verification Code
+                  </h3>
+                  <p class="text-body-secondary mb-4">
+                    We've sent a 6-digit code to your email. It expires in 5
+                    minutes.
+                  </p>
+                  <div class="d-flex justify-content-center mb-4">
+                    <input
+                      type="text"
+                      id="otp1"
+                      class="otp-input"
+                      maxlength="1"
+                      inputmode="numeric"
+                    />
+                    <input
+                      type="text"
+                      id="otp2"
+                      class="otp-input"
+                      maxlength="1"
+                      inputmode="numeric"
+                    />
+                    <input
+                      type="text"
+                      id="otp3"
+                      class="otp-input"
+                      maxlength="1"
+                      inputmode="numeric"
+                    />
+                    <input
+                      type="text"
+                      id="otp4"
+                      class="otp-input"
+                      maxlength="1"
+                      inputmode="numeric"
+                    />
+                    <input
+                      type="text"
+                      id="otp5"
+                      class="otp-input"
+                      maxlength="1"
+                      inputmode="numeric"
+                    />
+                    <input
+                      type="text"
+                      id="otp6"
+                      class="otp-input"
+                      maxlength="1"
+                      inputmode="numeric"
+                    />
+                  </div>
+                  <div
+                    id="otpError"
+                    class="alert alert-danger rounded-4 py-2 px-3 d-none"
+                  ></div>
+                  <button
+                    id="verifyOtpBtn"
+                    class="btn btn-new btn-primary rounded-pill px-5"
+                  >
+                    <span class="btn-text"><span>Verify</span></span>
+                    <span class="btn-icon"
+                      ><i class="fa-solid fa-check"></i
+                    ></span>
+                  </button>
+                  <p class="mt-3 text-3">
+                    <a href="#" id="resendOtp" class="fw-600">Resend code</a>
+                  </p>
+                  <p class="text-3">
+                    <a href="#" id="backToRef" class="text-body-secondary"
+                      >← Use a different booking reference</a
+                    >
+                  </p>
+                </div>
+              </div>
+
+              <!-- Step 3: Booking Details -->
+              <div id="trackResultStep" class="d-none"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer id="footer" class="footer-dark">
+        <div class="hero-wrap section pb-0">
+          <div class="hero-mask opacity-9 bg-black"></div>
+          <div
+            class="hero-bg hero-bg-scroll"
+            style="background-image: url(&quot;images/footer-bg.jpg&quot;)"
+          ></div>
+          <div class="hero-content">
+            <div class="container">
+              <div class="row gy-4">
+                <div class="col-sm-7 col-md-6 col-lg-4">
+                  <div class="mb-4">
+                    <a href="index.html"
+                      ><img
+                        src="images/logo-light.png"
+                        alt="Your Company"
+                    /></a>
+                  </div>
+                  <p class="text-3">
+                    Premium service apartments in the heart of <span data-location>Isolo, Lagos</span>.
+                    Experience the perfect blend of comfort, security, and
+                    affordability.
+                  </p>
+                </div>
+                <div class="col-sm-5 col-lg-4 ms-auto">
+                  <ul class="nav flex-column fw-500">
+                    <li class="nav-item">
+                      <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="flats.html">Apartments</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="facilities.html">Facilities</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="gallery.html">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="testimonials.html">Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="faqs.html">FAQs</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="my-tracking.html">My Booking</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="booking.html">Book Now</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                  </ul>
+                </div>
+                <div class="col-12 col-lg-4">
+                  <div class="d-flex gap-4 mb-3">
+                    <span class="text-7 me-1"
+                      ><i class="fa-solid fa-location-dot"></i
+                    ></span>
+                    <div class="text-3 lh-lg" data-contact-address>Address unavailable</div>
+                  </div>
+                  <div data-footer-contacts>Contact information unavailable</div>
+                </div>
+              </div>
+            </div>
+            <div class="footer-copyright">
+              <div class="container">
+                <p class="text-3 text-center mb-0">
+                  Copyright &copy; <span data-copyright-year>2026</span> Your Company.
+                  All Rights Reserved.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <a id="back-to-top" href="javascript:void(0)"
+      ><i class="fa-solid fa-arrow-up"></i
+    ></a>
+    <a
+      href="#" hidden
+      target="_blank"
+      class="whatsapp-float"
+      title="Chat on WhatsApp"
+      ><i class="fa-brands fa-whatsapp"></i
+    ></a>
+
+    <!-- Color Switcher -->
+    <div id="styles-switcher">
+      <button class="switcher-toggle">
+        <i class="fa-solid fa-palette"></i>
+      </button>
+      <h6 class="text-3 fw-600 mb-3">Theme Color</h6>
+      <ul>
+        <li data-color="0" class="tc-0" title="Gold"></li>
+        <li data-color="1" class="tc-1" title="Sage Green"></li>
+        <li data-color="2" class="tc-2" title="Terracotta"></li>
+        <li data-color="3" class="tc-3" title="Burgundy"></li>
+        <li data-color="4" class="tc-4" title="Teal"></li>
+        <li data-color="5" class="tc-5" title="Champagne Gold"></li>
+        <li data-color="6" class="tc-6" title="Forest Green"></li>
+        <li data-color="7" class="tc-7" title="Dusty Rose"></li>
+      </ul>
+    </div>
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/wow.min.js"></script>
+    <script src="js/lenis.min.js"></script>
+    <script src="js/swiper-bundle.min.js"></script>
+    <script src="js/glightbox.min.js"></script>
+    <script src="js/jarallax.min.js"></script>
+    <script src="js/moment.min.js"></script>
+    <script src="js/daterangepicker.min.js"></script>
+    <script src="js/daterangepicker-custom.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/color-switcher.js"></script>
+<script src="js/extension-payment.js"></script>
+    <script>
+      $(function () {
+        var bookingRef = "";
+
+        function getDeviceId() {
+          var saved = localStorage.getItem("app_device_id");
+          if (saved) return saved;
+          var generated =
+            "device_" +
+            Math.random().toString(36).slice(2) +
+            "_" +
+            Date.now().toString(36);
+          localStorage.setItem("app_device_id", generated);
+          return generated;
+        }
+
+        function getOtpApprovalKey(action, ref) {
+          return (
+            "app_otp_approval_" +
+            action +
+            "_" +
+            String(ref || "").toUpperCase()
+          );
+        }
+
+        function getOtpApproval(action, ref) {
+          try {
+            var key = getOtpApprovalKey(action, ref);
+            var saved = JSON.parse(localStorage.getItem(key) || "null");
+            if (!saved || !saved.otp || !saved.expiresAt) return null;
+            if (Date.now() > Number(saved.expiresAt)) {
+              localStorage.removeItem(key);
+              return null;
+            }
+            return saved;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function setOtpApproval(action, ref, otp, ttlMs) {
+          try {
+            var key = getOtpApprovalKey(action, ref);
+            localStorage.setItem(
+              key,
+              JSON.stringify({
+                otp: otp,
+                expiresAt: Date.now() + (ttlMs || 3600000),
+              }),
+            );
+          } catch (e) {}
+        }
+
+        function canBypassOtpForAction(action, ref) {
+          return !!getOtpApproval(action, ref);
+        }
+
+        function useApprovedOtpForAction(
+          action,
+          ref,
+          successCallback,
+          failureCallback,
+        ) {
+          var approved = getOtpApproval(action, ref);
+          if (!approved) {
+            if (typeof failureCallback === "function") failureCallback();
+            return;
+          }
+          App.post("/tracking/verify-otp", {
+            bookingRef: ref,
+            otp: approved.otp,
+            action: "view_booking_details",
+            deviceId: getDeviceId(),
+          })
+            .done(function (res) {
+              if (res.success) {
+                if (typeof successCallback === "function") successCallback(res);
+              } else if (typeof failureCallback === "function")
+                failureCallback();
+            })
+            .fail(function (xhr) {
+              if (typeof failureCallback === "function") failureCallback(xhr);
+            });
+        }
+
+        // OTP input auto-advance
+        $(".otp-input")
+          .on("input", function () {
+            var val = this.value.replace(/[^0-9]/g, "");
+            if (val.length > 1) {
+              var inputs = $(".otp-input");
+              for (var i = 0; i < val.length && i < 6; i++)
+                $(inputs[i]).val(val[i]);
+              $(inputs[Math.min(val.length, 5)]).focus();
+              return;
+            }
+            this.value = val;
+            if (val && $(this).next(".otp-input").length)
+              $(this).next(".otp-input").focus();
+          })
+          .on("keydown", function (e) {
+            if (
+              e.key === "Backspace" &&
+              !this.value &&
+              $(this).prev(".otp-input").length
+            )
+              $(this).prev(".otp-input").focus();
+          });
+
+        // Step 1: Request OTP
+        $("#trackRefForm").on("submit", function (e) {
+          e.preventDefault();
+          bookingRef = $("#trackRefInput").val().trim().toUpperCase();
+          if (!bookingRef) return;
+
+          var actionName = "view_booking_details";
+          var deviceId = getDeviceId();
+
+          if (canBypassOtpForAction(actionName, bookingRef)) {
+            var approved = getOtpApproval(actionName, bookingRef);
+            if (approved && approved.otp) {
+              App.post("/tracking/verify-otp", {
+                bookingRef: bookingRef,
+                otp: approved.otp,
+                action: actionName,
+                deviceId: deviceId,
+              })
+                .done(function (res) {
+                  if (res.success) {
+                    $("#trackRefStep").addClass("d-none");
+                    $("#trackOtpStep").addClass("d-none");
+                    renderBooking(res.data);
+                    return;
+                  }
+                })
+                .fail(function () {
+                  localStorage.removeItem(
+                    getOtpApprovalKey(actionName, bookingRef),
+                  );
+                });
+              return;
+            }
+          }
+
+          $("#trackRefInput").prop("disabled", true);
+          $("#trackRefForm button")
+            .prop("disabled", true)
+            .html(
+              '<span class="spinner-border spinner-border-sm me-2"></span>Sending...',
+            );
+
+          App.post("/tracking/request-otp", {
+            bookingRef: bookingRef,
+            action: actionName,
+            deviceId: deviceId,
+          })
+            .done(function (res) {
+              if (res && res.deviceApproved) {
+                App.toast(
+                  "This device is already approved for this action for one hour.",
+                  "success",
+                );
+                return;
+              }
+              $("#trackRefStep").addClass("d-none");
+              $("#trackOtpStep").removeClass("d-none");
+              App.toast("Verification code sent to your email", "success");
+            })
+            .fail(function (xhr) {
+              var msg = "Unable to send code. Please try again.";
+              try {
+                msg = xhr.responseJSON.error.message;
+              } catch (e) {}
+              App.toast(msg, "error");
+            })
+            .always(function () {
+              $("#trackRefInput").prop("disabled", false);
+              $("#trackRefForm button")
+                .prop("disabled", false)
+                .text("Continue");
+            });
+        });
+
+        // Step 2: Verify OTP
+        $("#verifyOtpBtn").on("click", function () {
+          var otp = "";
+          $(".otp-input").each(function () {
+            otp += this.value;
+          });
+          if (otp.length !== 6) {
+            $("#otpError")
+              .removeClass("d-none")
+              .text("Please enter the 6-digit code.");
+            return;
+          }
+          var btn = $(this);
+          btn.prop("disabled", true);
+          btn.find(".btn-text span").text("Verifying...");
+
+          App.post("/tracking/verify-otp", {
+            bookingRef: bookingRef,
+            otp: otp,
+            action: "view_booking_details",
+            deviceId: getDeviceId(),
+          })
+            .done(function (res) {
+              if (res.success) {
+                setOtpApproval(
+                  "track_booking_details",
+                  bookingRef,
+                  otp,
+                  60 * 60 * 1000,
+                );
+                $("#trackOtpStep").addClass("d-none");
+                renderBooking(res.data);
+              }
+            })
+            .fail(function (xhr) {
+              $("#otpError")
+                .removeClass("d-none")
+                .text(
+                  (xhr.responseJSON && xhr.responseJSON.error.message) ||
+                    "Invalid code. Try again.",
+                );
+              $(".otp-input").val("").first().focus();
+            })
+            .always(function () {
+              btn.prop("disabled", false);
+              btn.find(".btn-text span").text("Verify");
+            });
+        });
+
+        // Resend OTP
+        $("#resendOtp").on("click", function (e) {
+          e.preventDefault();
+          var actionName = "view_booking_details";
+          var deviceId = getDeviceId();
+          if (canBypassOtpForAction(actionName, bookingRef)) {
+            var approved = getOtpApproval(actionName, bookingRef);
+            if (approved && approved.otp) {
+              App.post("/tracking/verify-otp", {
+                bookingRef: bookingRef,
+                otp: approved.otp,
+                action: actionName,
+                deviceId: deviceId,
+              })
+                .done(function (res) {
+                  if (res.success) {
+                    $("#trackOtpStep").addClass("d-none");
+                    renderBooking(res.data);
+                  }
+                })
+                .fail(function () {
+                  localStorage.removeItem(
+                    getOtpApprovalKey(actionName, bookingRef),
+                  );
+                });
+              return;
+            }
+          }
+          App.post("/tracking/request-otp", {
+            bookingRef: bookingRef,
+            action: actionName,
+            deviceId: deviceId,
+          }).done(function (res) {
+            if (res && res.deviceApproved) {
+              App.toast(
+                "This device is already approved for this action for one hour.",
+                "success",
+              );
+              return;
+            }
+            $("#otpError").addClass("d-none");
+            App.toast("New code sent!", "success");
+            $(".otp-input").val("").first().focus();
+          });
+        });
+
+        $("#backToRef").on("click", function (e) {
+          e.preventDefault();
+          $("#trackOtpStep").addClass("d-none");
+          $("#trackRefStep").removeClass("d-none");
+        });
+
+        // Render booking details
+        function renderBooking(data) {
+          var statusMap = {
+            confirmed: '<span class="status-badge confirmed">Confirmed</span>',
+            pending:
+              '<span class="status-badge pending">Pending Payment</span>',
+            cancelled: '<span class="status-badge cancelled">Cancelled</span>',
+            completed: '<span class="status-badge completed">Completed</span>',
+          };
+          var pmtMap = {
+            paid: '<span class="status-badge pending">Marked as Paid</span>',
+            confirmed: '<span class="status-badge paid">Confirmed</span>',
+            unpaid: '<span class="status-badge unpaid">Unpaid</span>',
+            pending: '<span class="status-badge unpaid">Unpaid</span>',
+          };
+
+          var html =
+            '<div class="booking-summary">' +
+            '<div class="d-flex justify-content-between align-items-center mb-4">' +
+            '<h3 class="heading-font-family text-7 fw-600 mb-0">Booking Details</h3>' +
+            '<div><span class="status-badge pending p-2">' +
+            bookingRef +
+            "</span></div></div>";
+
+          // Guest + flat summary
+          html +=
+            '<div class="d-flex align-items-center justify-content-between mb-4">' +
+            '<div><p class="mb-1 fw-700 text-4">' +
+            data.flatName +
+            "</p>" +
+            '<p class="mb-0 text-body-secondary">Guest: ' +
+            data.guestName +
+            "</p></div>" +
+            (statusMap[data.bookingStatus] || "") +
+            "</div>";
+
+          // Booking info grid
+          html += '<div class="row g-3 mb-4">';
+          html += infoBox(
+            "fa-calendar-check",
+            "Check-in",
+            new Date(data.checkIn).toLocaleDateString("en-NG"),
+          );
+          html += infoBox(
+            "fa-calendar-xmark",
+            "Check-out",
+            new Date(data.checkOut).toLocaleDateString("en-NG"),
+          );
+          html += infoBox("fa-moon", "Nights", data.nights + " night(s)");
+          html += infoBox("fa-coins", "Total", App.naira(data.totalPrice));
+          html += "</div>";
+
+          // Payment method + status
+          var paymentMethodLabel = "";
+          if (data.paymentMethod === "cash")
+            paymentMethodLabel = " (Cash at check-in)";
+          else if (data.paymentMethod === "bank_transfer")
+            paymentMethodLabel = " (Bank Transfer)";
+          html +=
+            '<div class="d-flex justify-content-between align-items-center p-3 rounded-4 bg-light-1 mb-4">' +
+            '<span class="fw-600">Payment' +
+            paymentMethodLabel +
+            "</span>" +
+            (pmtMap[data.paymentStatus] || "") +
+            "</div>";
+
+          // Payment proof (if uploaded)
+          if (data.paymentProofUrl) {
+            html +=
+              '<div class="d-flex justify-content-between align-items-center p-3 rounded-4 bg-light-1 mb-4">' +
+              '<span class="fw-600">Payment Proof</span>' +
+              '<button type="button" class="btn btn-sm btn-outline-primary rounded-pill proof-modal-trigger" data-proof-url="' +
+              data.paymentProofUrl +
+              '">View Proof <i class="fa-solid fa-eye ms-1"></i></button>' +
+              "</div>";
+          }
+
+          // Payment actions (if pending/unpaid and not cancelled)
+          if (
+            (data.paymentStatus === "pending" ||
+              data.paymentStatus === "unpaid") &&
+            data.bookingStatus !== "cancelled"
+          ) {
+            var hasProof = !!data.paymentProofUrl;
+            if (hasProof) {
+              html +=
+                '<div class="p-4 rounded-4 bg-light-1 mb-4" id="trackPaymentActions">' +
+                '<div class="alert alert-info rounded-4 px-3 py-3 mb-0"><i class="fa-solid fa-circle-info me-2"></i><strong>Payment uploaded.</strong> Your payment is pending confirmation. We will review your receipt and update your booking status shortly.</div>' +
+                "</div>";
+            } else {
+              html +=
+                '<div class="p-4 rounded-4 bg-light-1 mb-4" id="trackPaymentActions">' +
+                '<h5 class="fw-700 mb-3"><i class="fa-solid fa-credit-card me-2 text-primary"></i>Complete Payment</h5>' +
+                '<div class="mb-3">' +
+                '<label class="form-label fw-600">Upload Payment Receipt (optional)</label>' +
+                '<input type="file" id="trackProofInput" accept="image/*" class="form-control rounded-pill" />' +
+                '<div id="trackProofPreview" class="mt-2 d-none"><img id="trackProofPreviewImg" src="" class="rounded-4" style="max-width:150px;max-height:100px;object-fit:cover;border:2px dashed #dee2e6;padding:3px;"></div>' +
+                '<button type="button" id="trackUploadBtn" class="btn btn-outline-primary rounded-pill btn-sm mt-2"><i class="fa-solid fa-upload me-1"></i> Upload Receipt</button>' +
+                '<div id="trackUploadStatus" class="mt-2 text-3"></div>' +
+                "</div>" +
+                "</div>";
+            }
+          }
+
+          // Special requests
+          if (data.specialRequests) {
+            html +=
+              '<p class="text-body-secondary mb-4"><i class="fa-solid fa-message me-2 text-primary"></i>' +
+              data.specialRequests +
+              "</p>";
+          }
+
+          // Check-in instructions (only when confirmed/paid)
+          if (data.checkInInstructions) {
+            html +=
+              '<h4 class="heading-font-family text-5 fw-600 mb-3">Check-in Instructions</h4>';
+            html += '<div class="checkin-card mb-4">';
+            if (data.checkInInstructions.doorCode)
+              html +=
+                '<div class="detail-item"><span class="detail-icon"><i class="fa-solid fa-key"></i></span><div><div class="detail-label">Door Code</div><div class="detail-value">' +
+                data.checkInInstructions.doorCode +
+                "</div></div></div>";
+            if (data.checkInInstructions.wifiSSID)
+              html +=
+                '<div class="detail-item"><span class="detail-icon"><i class="fa-solid fa-wifi"></i></span><div><div class="detail-label">WiFi</div><div class="detail-value">' +
+                data.checkInInstructions.wifiSSID +
+                " / " +
+                (data.checkInInstructions.wifiPassword || "") +
+                "</div></div></div>";
+            if (data.checkInInstructions.parkingInfo)
+              html +=
+                '<div class="detail-item"><span class="detail-icon"><i class="fa-solid fa-square-parking"></i></span><div><div class="detail-label">Parking</div><div class="detail-value">' +
+                data.checkInInstructions.parkingInfo +
+                "</div></div></div>";
+            if (data.checkInInstructions.checkInTime)
+              html +=
+                '<div class="detail-item"><span class="detail-icon"><i class="fa-solid fa-clock"></i></span><div><div class="detail-label">Check-in Time</div><div class="detail-value">' +
+                data.checkInInstructions.checkInTime +
+                "</div></div></div>";
+            html += "</div>";
+          }
+
+          // Extension request button
+          if (data.canRequestExtension) {
+            html +=
+              '<div class="p-4 rounded-4 bg-light-1 mb-4">' +
+              '<h5 class="fw-700 mb-2">Need to extend your stay?</h5>' +
+              '<p class="text-body-secondary text-3 mb-3">Request an extension and extend your stay in ' +
+              data.flatName +
+              ".</p>" +
+              '<button id="requestExtensionBtn" type="button" class="btn btn-outline-primary rounded-pill">Request Extension</button>' +
+              '<div id="extensionForm" class="d-none mt-4">' +
+              '<div class="input-group mb-3" style="max-width:320px;">' +
+              '<input type="date" id="extNewCheckOut" class="form-control rounded-pill" min="' +
+              new Date(data.checkOut).toISOString().split("T")[0] +
+              '">' +
+              '<button id="submitExtensionBtn" type="button" class="btn btn-primary rounded-pill ms-2">Submit</button></div>' +
+              '<div class="text-3 text-body-secondary">We will verify availability and send a one-time code to your email before confirming the extension.</div>' +
+              "</div></div>";
+          }
+
+          html +=
+            '<div class="d-flex gap-3 justify-content-center mt-4">' +
+            '<a href="booking.html" class="btn btn-new btn-primary rounded-pill"><span class="btn-text"><span>Book Another Stay &nbsp; &nbsp; </span></span></a>' +
+            '<a href="contact.html" class="btn btn-outline-secondary rounded-pill">Need Help?</a></div>';
+
+          html += "</div>";
+          $("#trackResultStep").html(html).removeClass("d-none");
+          $("#trackResultStep").find("button").attr("type", "button");
+
+          $("#trackResultStep").on(
+            "click",
+            ".proof-modal-trigger",
+            function () {
+              var proofUrl = $(this).data("proofUrl");
+              if (!proofUrl) return;
+              $("#proofModalImage").attr("src", proofUrl);
+              $("#proofModalTitle").text("Payment Proof");
+              $("#proofModal").modal("show");
+            },
+          );
+
+          window.scrollTo({ top: 0, behavior: "smooth" });
+
+          // Extension handler
+          if (data.canRequestExtension) {
+            $("#requestExtensionBtn").on("click", function () {
+              $("#extensionForm").toggleClass("d-none");
+            });
+            $("#submitExtensionBtn").on("click", function () {
+              var newCheckOut = $("#extNewCheckOut").val();
+              if (!newCheckOut) {
+                App.toast("Please select a new check-out date", "error");
+                return;
+              }
+
+              var currentCheckOut = new Date(data.checkOut);
+              var requestedDate = new Date(newCheckOut + "T00:00:00");
+              if (requestedDate <= currentCheckOut) {
+                App.toast(
+                  "The new check-out must be after the current check-out date.",
+                  "error",
+                );
+                return;
+              }
+
+              var submitBtn = $(this);
+              submitBtn.prop("disabled", true).text("Checking...");
+
+              var currentDate = new Date(data.checkOut);
+              var currentDateISO =
+                currentDate.getFullYear() +
+                "-" +
+                String(currentDate.getMonth() + 1).padStart(2, "0") +
+                "-" +
+                String(currentDate.getDate()).padStart(2, "0");
+              App.get(
+                "/flats?checkIn=" +
+                  encodeURIComponent(currentDateISO) +
+                  "&checkOut=" +
+                  encodeURIComponent(newCheckOut) +
+                  "&excludeBookingId=" +
+                  encodeURIComponent(data.bookingId || ""),
+              )
+                .done(function (res) {
+                  var availableFlats = [];
+                  if (
+                    res &&
+                    res.success &&
+                    res.data &&
+                    Array.isArray(res.data.flats)
+                  ) {
+                    availableFlats = res.data.flats;
+                  }
+
+                  var flatStillAvailable = availableFlats.some(function (flat) {
+                    return (
+                      String(flat.id) === String(data.flatId) ||
+                      String(flat._id) === String(data.flatId)
+                    );
+                  });
+
+                  if (!flatStillAvailable) {
+                    App.toast(
+                      "This date is no longer available for your apartment. Please choose another date.",
+                      "error",
+                    );
+                    submitBtn.prop("disabled", false).text("Submit");
+                    return;
+                  }
+
+                  // Session is already approved — submit extension directly
+                  App.post("/extensions", {
+                    bookingRef: bookingRef,
+                    newCheckOut: newCheckOut,
+                    deviceId: getDeviceId(),
+                  })
+                    .done(function (res) {
+                      $("#extensionForm").addClass("d-none");
+                      App.toast(
+                        "Extension submitted! Now complete payment below.",
+                        "success",
+                      );
+                      var extData = res.data || {};
+                      if (typeof showExtensionPayment === "function") {
+                        showExtensionPayment(
+                          bookingRef,
+                          extData,
+                          newCheckOut,
+                        );
+                      }
+                    })
+                    .fail(function (xhr) {
+                      var msg = "Extension request failed.";
+                      try {
+                        msg = xhr.responseJSON.error.message;
+                      } catch (e) {}
+                      App.toast(msg, "error");
+                    })
+                    .always(function () {
+                      submitBtn.prop("disabled", false).text("Submit");
+                    });
+                })
+                .fail(function (xhr) {
+                  var msg = "Unable to verify availability right now.";
+                  try {
+                    msg = xhr.responseJSON.error.message;
+                  } catch (e) {}
+                  App.toast(msg, "error");
+                  submitBtn.prop("disabled", false).text("Submit");
+                });
+            });
+
+            }
+
+          // ── Payment actions for pending bookings (not cancelled) ──
+          if (
+            (data.paymentStatus === "pending" ||
+              data.paymentStatus === "unpaid") &&
+            data.bookingStatus !== "cancelled"
+          ) {
+            // File preview
+            $("#trackResultStep").on("change", "#trackProofInput", function () {
+              var file = this.files[0];
+              if (!file) return;
+              var reader = new FileReader();
+              reader.onload = function (e) {
+                $("#trackProofPreviewImg").attr("src", e.target.result);
+                $("#trackProofPreview").removeClass("d-none");
+              };
+              reader.readAsDataURL(file);
+            });
+
+            // Upload receipt
+            $("#trackResultStep").on("click", "#trackUploadBtn", function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+              var file = $("#trackProofInput")[0].files[0];
+              if (!file) {
+                App.toast("Please select an image file first", "error");
+                return;
+              }
+              var btn = $(this);
+              btn
+                .prop("disabled", true)
+                .html(
+                  '<span class="spinner-border spinner-border-sm me-2"></span>Uploading...',
+                );
+              var reader = new FileReader();
+              reader.onload = function (e) {
+                App.post("/bookings/upload-proof", {
+                  bookingRef: bookingRef,
+                  image: e.target.result,
+                })
+                  .done(function (res) {
+                    if (res.success) {
+                      $("#trackPaymentActions").html(
+                        '<div class="alert alert-info rounded-4 px-3 py-3 mb-0"><i class="fa-solid fa-circle-info me-2"></i><strong>Payment uploaded.</strong> Your payment is pending confirmation. We will review your receipt and update your booking status shortly.</div>',
+                      );
+                    }
+                  })
+                  .fail(function (xhr) {
+                    btn
+                      .prop("disabled", false)
+                      .html(
+                        '<i class="fa-solid fa-upload me-1"></i> Upload Receipt',
+                      );
+                    var msg = "Upload failed.";
+                    try {
+                      msg = xhr.responseJSON.error.message;
+                    } catch (e) {}
+                    $("#trackUploadStatus").html(
+                      '<span class="text-danger">' + msg + "</span>",
+                    );
+                  });
+              };
+              reader.readAsDataURL(file);
+            });
+          }
+        }
+
+        function infoBox(icon, label, value) {
+          return (
+            '<div class="col-md-6"><div class="p-3 rounded-4 bg-light-1"><i class="fa-solid ' +
+            icon +
+            ' text-primary me-2"></i><span class="text-body-secondary me-1">' +
+            label +
+            ':</span><span class="fw-600">' +
+            value +
+            "</span></div></div>"
+          );
+        }
+      });
+    </script>
+
+    <div
+      class="modal fade"
+      id="proofModal"
+      tabindex="-1"
+      aria-labelledby="proofModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content rounded-4 border-0 shadow">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-semibold" id="proofModalLabel">
+              Payment Proof
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body text-center p-3">
+            <img
+              id="proofModalImage"
+              src=""
+              alt="Payment proof"
+              class="img-fluid rounded-4 border"
+              style="max-height: 70vh; object-fit: contain; background: #f8f9fa"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="extensionOtpModal"
+      tabindex="-1"
+      aria-labelledby="extensionOtpModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-semibold" id="extensionOtpModalLabel">
+              Confirm Extension
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body p-4 pt-2">
+            <p class="text-body-secondary mb-3">
+              Enter the 6-digit verification code sent to your email to confirm
+              the extension.
+            </p>
+            <input
+              id="extensionOtpInput"
+              type="text"
+              class="form-control rounded-pill text-center fw-600"
+              maxlength="6"
+              inputmode="numeric"
+              placeholder="123456"
+            />
+            <div
+              id="extensionOtpError"
+              class="alert alert-danger rounded-4 py-2 px-3 mt-3 d-none"
+            ></div>
+          </div>
+          <div class="modal-footer border-0 pt-0">
+            <button
+              type="button"
+              class="btn btn-outline-secondary rounded-pill"
+              data-bs-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button
+              id="extensionOtpConfirmBtn"
+              type="button"
+              class="btn btn-primary rounded-pill"
+            >
+              Confirm Extension
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

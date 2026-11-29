@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1.0, shrink-to-fit=no"
+    />
+    <link href="images/favicon.png" rel="icon" />
+    <title>Apartment Details — Your Company</title>
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="css/font-awesome/css/all.min.css"
+    />
+    <link rel="stylesheet" type="text/css" href="css/animate.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/swiper-bundle.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/glightbox.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/daterangepicker.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/stylesheet.css" />
+    <link rel="stylesheet" type="text/css" href="css/app.css" />
+  </head>
+  <body>
+    <div class="preloader">
+      <img src="images/loader.gif" alt="Loading..." />
+    </div>
+    <div id="main-wrapper">
+      <!-- Header -->
+      <header id="header" class="sticky-top-slide">
+        <nav
+          class="primary-menu navbar navbar-expand-lg bg-transparent border-bottom-0 text-3 fw-600 mt-3"
+        >
+          <div class="container">
+            <a class="logo" href="index.html"
+              ><img src="images/logo-lg.png" alt="Your Company"
+            /></a>
+            <div
+              id="header-nav"
+              class="collapse navbar-collapse justify-content-center"
+            >
+              <ul class="navbar-nav">
+                <li class="nav-item">
+                  <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link active" href="flats.html">Apartments</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="about.html">About</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="facilities.html">Facilities</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="my-tracking.html">My Booking</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="testimonials.html">Reviews</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="faqs.html">FAQs</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="contact.html">Contact</a>
+                </li>
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#">More</a>
+                  <ul class="dropdown-menu">
+                    <li>
+                      <a class="dropdown-item" href="gallery.html">Gallery</a>
+                    </li>
+                    <li>
+                      <a class="dropdown-item" href="services.html">Services</a>
+                    </li>
+                    <!-- <li><a class="dropdown-item" href="blog.html">Blog</a></li> -->
+                  </ul>
+                </li>
+              </ul>
+            </div>
+            <a
+              href="booking.html"
+              class="btn btn-new btn-primary text-capitalize rounded-pill text-nowrap ms-auto"
+            >
+              <span class="btn-text"><span>Book Now</span></span>
+              <span class="btn-icon"
+                ><i class="fa-solid fa-arrow-right"></i
+              ></span>
+            </a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#header-nav"
+            >
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <!-- Page Header -->
+      <section class="page-header hero-wrap">
+        <div class="hero-mask bg-dark opacity-6"></div>
+        <div
+          id="flatHeroBg"
+          class="hero-bg"
+          style="background-image: url(&quot;images/hero-bg.jpg&quot;)"
+        ></div>
+        <div class="hero-content section d-flex align-items-center">
+          <div class="container text-center py-5">
+            <h1
+              id="flatPageTitle"
+              class="heading-font-family text-15 fw-700 text-white mb-0"
+            >
+              Apartment Details
+            </h1>
+            <ul
+              class="breadcrumb d-inline-flex text-white bg-white bg-opacity-10 rounded-pill px-3 py-2 mt-3 mb-0"
+            >
+              <li><a href="index.html">Home</a></li>
+              <li><a href="flats.html">Apartments</a></li>
+              <li class="active" id="flatBreadcrumb">Details</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div id="content" role="main" class="section">
+        <div class="container">
+          <div class="row g-5">
+            <!-- Main Content -->
+            <div class="col-lg-8">
+              <div id="flatContent">
+                <div class="skeleton skeleton-detail-hero"></div>
+                <div class="skeleton skeleton-detail-title"></div>
+                <div class="skeleton skeleton-detail-meta"></div>
+                <div class="skeleton skeleton-detail-line w-full"></div>
+                <div class="skeleton skeleton-detail-line w-4-5"></div>
+                <div class="skeleton skeleton-detail-line w-full"></div>
+                <div class="skeleton skeleton-detail-line w-3-5"></div>
+              </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+              <div class="booking-summary sticky-top" style="top: 100px">
+                <h3 class="heading-font-family text-6 fw-600 mb-4">
+                  Book This Apartment
+                </h3>
+                <div class="price-display mb-4">
+                  <span id="sidePrice" class="price-amount">₦0</span>
+                  <span class="price-period">/ Per Night</span>
+                </div>
+                <form id="quickBookingForm" action="booking.html" method="get">
+                  <input type="hidden" id="qbFlatId" name="flatId" />
+                  <div class="mb-3">
+                    <label class="form-label text-3 fw-600"
+                      >Check In / Check Out</label
+                    >
+                    <input
+                      type="text"
+                      id="qbDates"
+                      class="form-control rounded-pill"
+                      required
+                      placeholder="Select dates"
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label text-3 fw-600">Adults</label>
+                    <select class="form-select rounded-pill" name="adults">
+                      <option value="1">1 Adult</option>
+                      <option value="2" selected>2 Adults</option>
+                      <option value="3">3 Adults</option>
+                      <option value="4">4 Adults</option>
+                    </select>
+                  </div>
+                  <button
+                    type="submit"
+                    class="btn btn-new btn-primary rounded-pill w-100"
+                  >
+                    <span class="btn-text"><span>Book Now</span></span>
+                    <span class="btn-icon"
+                      ><i class="fa-solid fa-arrow-right"></i
+                    ></span>
+                  </button>
+                  <hr />
+                  <div class="text-3 text-body-secondary">
+                    <p class="mb-2">
+                      <i class="fa-solid fa-shield-halved me-2 text-primary"></i
+                      >Secure booking
+                    </p>
+                    <p class="mb-2">
+                      <i class="fa-solid fa-bolt me-2 text-primary"></i>Instant
+                      confirmation
+                    </p>
+                    <p class="mb-0">
+                      <i class="fa-solid fa-headset me-2 text-primary"></i>24/7
+                      guest support
+                    </p>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer id="footer" class="footer-dark">
+        <div class="hero-wrap section pb-0">
+          <div class="hero-mask opacity-9 bg-black"></div>
+          <div
+            class="hero-bg hero-bg-scroll"
+            style="background-image: url(&quot;images/footer-bg.jpg&quot;)"
+          ></div>
+          <div class="hero-content">
+            <div class="container">
+              <div class="row gy-4">
+                <div class="col-sm-7 col-md-6 col-lg-4">
+                  <div class="mb-4">
+                    <a href="index.html"
+                      ><img
+                        src="images/logo-light.png"
+                        alt="Your Company"
+                    /></a>
+                  </div>
+                  <p class="text-3">
+                    Premium service apartments in the heart of <span data-location>Isolo, Lagos</span>.
+                    Experience the perfect blend of comfort, security, and
+                    affordability.
+                  </p>
+                </div>
+                <div class="col-sm-5 col-lg-4 ms-auto">
+                  <ul class="nav flex-column fw-500">
+                    <li class="nav-item">
+                      <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="flats.html">Apartments</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="facilities.html">Facilities</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="gallery.html">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="testimonials.html">Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="faqs.html">FAQs</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="my-tracking.html">My Booking</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="booking.html">Book Now</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                  </ul>
+                </div>
+                <div class="col-12 col-lg-4">
+                  <div class="d-flex gap-4 mb-3">
+                    <span class="text-7 me-1"
+                      ><i class="fa-solid fa-location-dot"></i
+                    ></span>
+                    <div class="text-3 lh-lg" data-contact-address>Address unavailable</div>
+                  </div>
+                  <div data-footer-contacts>Contact information unavailable</div>
+                </div>
+              </div>
+            </div>
+            <div class="footer-copyright">
+              <div class="container">
+                <p class="text-3 text-center mb-0">
+                  Copyright &copy; <span data-copyright-year>2026</span> Your Company.
+                  All Rights Reserved.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <a id="back-to-top" href="javascript:void(0)"
+      ><i class="fa-solid fa-arrow-up"></i
+    ></a>
+    <a
+      href="#" hidden
+      target="_blank"
+      class="whatsapp-float"
+      title="Chat on WhatsApp"
+      ><i class="fa-brands fa-whatsapp"></i
+    ></a>
+
+    <!-- Color Switcher -->
+    <div id="styles-switcher">
+      <button class="switcher-toggle">
+        <i class="fa-solid fa-palette"></i>
+      </button>
+      <h6 class="text-3 fw-600 mb-3">Theme Color</h6>
+      <ul>
+        <li data-color="0" class="tc-0" title="Gold"></li>
+        <li data-color="1" class="tc-1" title="Sage Green"></li>
+        <li data-color="2" class="tc-2" title="Terracotta"></li>
+        <li data-color="3" class="tc-3" title="Burgundy"></li>
+        <li data-color="4" class="tc-4" title="Teal"></li>
+        <li data-color="5" class="tc-5" title="Champagne Gold"></li>
+        <li data-color="6" class="tc-6" title="Forest Green"></li>
+        <li data-color="7" class="tc-7" title="Dusty Rose"></li>
+      </ul>
+    </div>
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/wow.min.js"></script>
+    <script src="js/lenis.min.js"></script>
+    <script src="js/swiper-bundle.min.js"></script>
+    <script src="js/glightbox.min.js"></script>
+    <script src="js/jarallax.min.js"></script>
+    <script src="js/moment.min.js"></script>
+    <script src="js/daterangepicker.min.js"></script>
+    <script src="js/daterangepicker-custom.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/color-switcher.js"></script>
+    <script>
+      $(function () {
+        var params = App.getParams();
+        var flatId = params.id || "";
+        if (!flatId) {
+          window.location.href = "flats.html";
+          return;
+        }
+
+        $("#qbFlatId").val(flatId);
+        App.initDateRange("#qbDates", {
+          autoUpdateInput: true,
+          minDate: new Date(),
+        });
+
+        App.get("/flats/" + flatId)
+          .done(function (res) {
+            if (!res.success || !res.data) {
+              $("#flatContent").html(
+                '<div class="text-center py-5"><h3>Apartment not found.</h3><a href="flats.html" class="btn btn-primary rounded-pill mt-3">View All Apartments</a></div>',
+              );
+              return;
+            }
+            // Handle both direct flat and nested response shapes
+            var flat = res.data.flat || res.data;
+
+            // Disable booking for flats that aren't active (inactive, maintenance, decommissioned)
+            if (flat.status && flat.status !== "active") {
+              var unavailableMsg;
+              var isDecommissioned = flat.status === "decommissioned";
+              if (isDecommissioned) {
+                unavailableMsg =
+                  "This apartment has been decommissioned and is no longer available for booking.";
+              } else if (flat.status === "maintenance") {
+                unavailableMsg =
+                  "This apartment is currently under maintenance and not available for booking.";
+              } else {
+                unavailableMsg =
+                  "This apartment is currently not available for booking.";
+              }
+              $(".booking-summary").html(
+                '<div class="text-center py-5">' +
+                  '<p class="text-6 mb-3">🚫</p>' +
+                  '<h3 class="heading-font-family text-5 fw-600 mb-3">Not Available</h3>' +
+                  '<p class="text-body-secondary mb-0">' +
+                  unavailableMsg +
+                  "</p>" +
+                  '<a href="flats.html" class="btn btn-outline-primary rounded-pill mt-4">View Other Apartments</a>' +
+                  "</div>",
+              );
+            }
+
+            var img =
+              flat.featuredImages && flat.featuredImages[0]
+                ? flat.featuredImages[0]
+                : "images/rooms/room-1.jpg";
+            var amenities = (flat.amenities || [])
+              .map(function (a) {
+                return (
+                  '<span class="amenity-tag"><i class="fa-solid fa-check me-1"></i>' +
+                  a +
+                  "</span>"
+                );
+              })
+              .join(" ");
+
+            $("#flatPageTitle").text(flat.name);
+            $("#flatBreadcrumb").text(flat.name);
+            // Set hero background to flat's first featured image
+            if (
+              flat.featuredImages &&
+              flat.featuredImages[0] &&
+              !$("#flatHeroBg").attr("data-branding-hero")
+            ) {
+              $("#flatHeroBg").css(
+                "background-image",
+                "url('" + flat.featuredImages[0] + "')",
+              );
+            }
+            $("#sidePrice").text(App.naira(flat.pricePerNight));
+
+            var html = "";
+            // Featured images grid — clean grid layout
+            var allFeat = flat.featuredImages || [];
+            if (allFeat.length > 0) {
+              html += '<div class="row g-2 g-md-3 mb-4">';
+              // First image — full width, standard height
+              html +=
+                '<div class="col-12"><a href="' +
+                allFeat[0] +
+                '" class="glightbox d-block rounded-4 overflow-hidden" data-gallery="flat-gallery">' +
+                '<img src="' +
+                allFeat[0] +
+                '" class="img-fluid w-100 rounded-4" style="height:640px;object-fit:cover;" alt="' +
+                flat.name +
+                '">' +
+                "</a></div>";
+              // Remaining images in a row
+              var rest = allFeat.slice(1);
+              if (rest.length > 0) {
+                html += '<div class="row g-2 g-md-3 mt-0">';
+                $.each(rest, function (i, g) {
+                  html +=
+                    '<div class="col-4"><a href="' +
+                    g +
+                    '" class="glightbox d-block rounded-4 overflow-hidden" data-gallery="flat-gallery">' +
+                    '<img src="' +
+                    g +
+                    '" class="img-fluid w-100 rounded-4" style="height:200px;object-fit:cover;" alt="">' +
+                    "</a></div>";
+                });
+                html += "</div>";
+              }
+              html += "</div>";
+            } else {
+              // Fallback when no featured images
+              html +=
+                '<img src="images/rooms/room-1.jpg" class="img-fluid rounded-5 mb-4 w-100" style="height:200px;object-fit:cover;" alt="' +
+                flat.name +
+                '">';
+            }
+
+            // Title + Price
+            html +=
+              '<h2 class="heading-font-family text-11 fw-600 mb-2">' +
+              flat.name +
+              "</h2>";
+            html +=
+              '<div class="d-flex flex-wrap gap-4 mb-4 text-body-secondary">' +
+              '<span><i class="fa-regular fa-user me-1 text-primary"></i> ' +
+              (flat.capacity || 2) +
+              " Guests</span>" +
+              '<span><i class="fa-regular fa-bed me-1 text-primary"></i> ' +
+              (flat.beds || 1) +
+              " Bed(s)</span>" +
+              '<span><i class="fa-regular fa-bath me-1 text-primary"></i> ' +
+              (flat.bathrooms || 1) +
+              " Bath(s)</span>" +
+              '<span><i class="fa-regular fa-ruler-combined me-1 text-primary"></i> ' +
+              (flat.size || "—") +
+              "</span>" +
+              "</div>";
+
+            // Description
+            html +=
+              '<h3 class="heading-font-family text-6 fw-600 mb-3">About This Apartment</h3>';
+            html +=
+              '<p class="text-body-secondary">' +
+              (flat.description || "") +
+              "</p>";
+
+            // Amenities
+            html +=
+              '<h3 class="heading-font-family text-6 fw-600 mb-3 mt-5">Amenities</h3>';
+            html += '<div class="mb-4">' + amenities + "</div>";
+
+            // Room Gallery (categorized)
+            var rg = flat.roomGallery;
+            if (rg && Object.keys(rg).length > 0) {
+              html +=
+                '<h3 class="heading-font-family text-6 fw-600 mb-3 mt-5">Photo Gallery</h3>';
+              html += '<div class="room-gallery-accordion">';
+
+              var catLabels = {
+                livingArea: "Living Area",
+                dining: "Dining",
+                bedrooms: "Bedrooms",
+                bathrooms: "Bathrooms",
+                exterior: "Exterior",
+                kitchen: "Kitchen",
+                laundry: "Laundry",
+              };
+
+              $.each(catLabels, function (catKey, catLabel) {
+                var catData = rg[catKey];
+                if (!catData) return true; // continue — no data for this category
+
+                var hasImages = false;
+                var bodyHtml = "";
+
+                if (catData.images) {
+                  // Simple category (Living Area, Dining, Kitchen, Exterior, Laundry)
+                  if (catData.images.length === 0) return true; // skip empty
+                  hasImages = true;
+                  bodyHtml += renderGalleryGrid(catData.images);
+                } else {
+                  // Nested subcategories (Bedrooms, Bathrooms)
+                  var subKeys = Object.keys(catData);
+                  $.each(subKeys, function (si, sk) {
+                    var sub = catData[sk];
+                    if (!sub || !sub.images || sub.images.length === 0)
+                      return true;
+                    hasImages = true;
+                    bodyHtml +=
+                      '<h5 class="text-4 fw-600 mb-2">' + sk + "</h5>";
+                    bodyHtml += renderGalleryGrid(sub.images);
+                  });
+                }
+
+                if (!hasImages) return true; // skip if no images
+
+                html +=
+                  '<div class="accordion-item mb-3 border-0 rounded-4 overflow-hidden">';
+                html += '<h4 class="accordion-header" id="h-' + catKey + '">';
+                html +=
+                  '<button class="accordion-button collapsed bg-light-1 fw-600 text-5 px-4 py-3" type="button" data-bs-toggle="collapse" data-bs-target="#c-' +
+                  catKey +
+                  '">';
+                html += catLabel;
+                html += "</button></h4>";
+                html +=
+                  '<div id="c-' +
+                  catKey +
+                  '" class="accordion-collapse collapse" data-bs-parent=".room-gallery-accordion">';
+                html += '<div class="accordion-body px-4 py-3">';
+                html += bodyHtml;
+                html += "</div></div></div>";
+              });
+
+              html += "</div>";
+            }
+
+            // Check-in info
+            html +=
+              '<h3 class="heading-font-family text-6 fw-600 mb-3 mt-5">Check-in Information</h3>';
+            html += '<div class="row g-3 mb-4">';
+            html += statsCard(
+              "fa-clock",
+              "Check-in",
+              flat.checkInTime || "14:00",
+            );
+            html += statsCard(
+              "fa-clock-rotate-left",
+              "Check-out",
+              flat.checkOutTime || "12:00",
+            );
+            html += statsCard("fa-car", "Parking", "Free on-site");
+            html += statsCard("fa-wifi", "WiFi", "Complimentary");
+            html += "</div>";
+
+            $("#flatContent").html(html);
+
+            // Initialize gallery
+            if (typeof GLightbox !== "undefined") {
+              GLightbox({ selector: ".glightbox" });
+            }
+          })
+          .fail(function () {
+            $("#flatContent").html(
+              '<div class="text-center py-5"><h3>Unable to load apartment details.</h3><a href="flats.html" class="btn btn-primary rounded-pill mt-3">Back to Apartments</a></div>',
+            );
+          });
+
+        // Booking form submits to booking page
+        $("#quickBookingForm").on("submit", function () {
+          var dates = $("#qbDates").val();
+          if (dates) {
+            var parts = dates.split(" - ");
+            var toDate = function (str) {
+              var p = str.split("/");
+              return p[2] + "-" + p[1] + "-" + p[0];
+            };
+            $("<input>")
+              .attr({
+                type: "hidden",
+                name: "checkIn",
+                value: toDate(parts[0]),
+              })
+              .appendTo(this);
+            $("<input>")
+              .attr({
+                type: "hidden",
+                name: "checkOut",
+                value: toDate(parts[1]),
+              })
+              .appendTo(this);
+          }
+          return true;
+        });
+      });
+
+      function statsCard(icon, label, value) {
+        return (
+          '<div class="col-md-6"><div class="p-3 bg-light-1 rounded-4"><i class="fa-solid ' +
+          icon +
+          ' text-primary me-2"></i><span class="fw-600">' +
+          label +
+          ':</span> <span class="text-body-secondary">' +
+          value +
+          "</span></div></div>"
+        );
+      }
+
+      function renderGalleryGrid(images) {
+        if (!images || images.length === 0) return "";
+        var html = '<div class="row g-2 mb-3">';
+        $.each(images, function (i, url) {
+          html += '<div class="col-4 col-md-3">';
+          html +=
+            '<a href="' +
+            url +
+            '" class="glightbox d-block rounded-3 overflow-hidden" data-gallery="room-gallery">';
+          html +=
+            '<img src="' +
+            url +
+            '" class="img-fluid w-100" style="height:100px;object-fit:cover;" alt="">';
+          html += "</a></div>";
+        });
+        html += "</div>";
+        return html;
+      }
+    </script>
+  </body>
+</html>

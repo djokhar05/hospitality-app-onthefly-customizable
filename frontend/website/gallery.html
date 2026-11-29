@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1.0, shrink-to-fit=no"
+    />
+    <link href="images/favicon.png" rel="icon" />
+    <title>Gallery — Your Company, Isolo Lagos</title>
+    <meta name="description" content="Browse photos of our in Isolo, Lagos. See our fully furnished rooms, living areas, kitchens and facilities." />
+    <link rel="canonical" href="https://yourcompany.com/gallery.html" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yourcompany.com/gallery.html" />
+    <meta property="og:title" content="Gallery — Your Company, Lagos" />
+    <meta property="og:description" content="Browse photos of our fully furnished apartments in Isolo, Lagos." />
+    <meta property="og:image" content="https://yourcompany.com/images/hero-bg.jpg" />
+
+    <!-- Structured Data: Gallery Page -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Your Company Photo Gallery",
+      "description": "Browse photos of our in Isolo, Lagos. See our fully furnished rooms, living areas, kitchens and facilities.",
+      "url": "https://yourcompany.com/gallery.html",
+      "image": "https://yourcompany.com/images/hero-bg.jpg",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Your Company",
+        "url": "https://yourcompany.com"
+      }
+    }
+    </script>
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="css/font-awesome/css/all.min.css"
+    />
+    <link rel="stylesheet" type="text/css" href="css/animate.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/swiper-bundle.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/glightbox.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/stylesheet.css" />
+    <link rel="stylesheet" type="text/css" href="css/app.css" />
+    <style>
+      .gallery-skeleton {
+        border-radius: 16px;
+        overflow: hidden;
+        background: #f0f0f0;
+      }
+      .skeleton-img {
+        width: 100%;
+        height: 280px;
+        background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+      }
+      .skeleton-caption {
+        height: 20px;
+        margin: 12px 8px;
+        background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+        border-radius: 4px;
+      }
+      @keyframes shimmer {
+        0% {
+          background-position: -200% 0;
+        }
+        100% {
+          background-position: 200% 0;
+        }
+      }
+
+      /* Gallery card polish — override app.css defaults */
+      #galleryGrid .gallery-item {
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        background: #fff;
+        will-change: transform;
+        content-visibility: auto;
+        contain: content;
+      }
+      #galleryGrid .gallery-item:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+      }
+      #galleryGrid .gallery-item img {
+        display: block;
+        width: 100%;
+        transition: transform 0.5s ease;
+        backface-visibility: hidden;
+      }
+      #galleryGrid .gallery-item:hover img {
+        transform: scale(1.05);
+      }
+      #galleryGrid .gallery-overlay {
+        padding: 32px 16px 14px !important;
+      }
+
+      /* Mobile: smaller grid images to fit narrow screens */
+      @media (max-width: 575px) {
+        #galleryGrid .gallery-item img {
+          height: 180px !important;
+        }
+        #galleryGrid .gallery-skeleton .skeleton-img {
+          height: 180px !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="preloader">
+      <img src="images/loader.gif" alt="Loading..." />
+    </div>
+    <div id="main-wrapper">
+      <!-- Header -->
+      <header id="header" class="sticky-top-slide">
+        <nav
+          class="primary-menu navbar navbar-expand-lg bg-transparent border-bottom-0 text-3 fw-600 mt-3"
+        >
+          <div class="container">
+            <a class="logo" href="index.html"
+              ><img src="images/logo-lg.png" alt="Your Company"
+            /></a>
+            <div
+              id="header-nav"
+              class="collapse navbar-collapse justify-content-center"
+            >
+              <ul class="navbar-nav">
+                <li class="nav-item">
+                  <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="flats.html">Apartments</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="about.html">About</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="facilities.html">Facilities</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="my-tracking.html">My Booking</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="testimonials.html">Reviews</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="faqs.html">FAQs</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="contact.html">Contact</a>
+                </li>
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle active" href="#">More</a>
+                  <ul class="dropdown-menu">
+                    <li>
+                      <a class="dropdown-item active" href="gallery.html"
+                        >Gallery</a
+                      >
+                    </li>
+                    <li>
+                      <a class="dropdown-item" href="services.html">Services</a>
+                    </li>
+                    <!-- <li><a class="dropdown-item" href="blog.html">Blog</a></li> -->
+                  </ul>
+                </li>
+              </ul>
+            </div>
+            <a
+              href="booking.html"
+              class="btn btn-new btn-primary text-capitalize rounded-pill text-nowrap ms-auto"
+            >
+              <span class="btn-text"><span>Book Now</span></span>
+              <span class="btn-icon"
+                ><i class="fa-solid fa-arrow-right"></i
+              ></span>
+            </a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#header-nav"
+            >
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <!-- Page Header -->
+      <section class="page-header hero-wrap">
+        <div class="hero-mask bg-dark opacity-6"></div>
+        <div
+          id="galleryHeroBg"
+          class="hero-bg"
+          style="background-image: url(&quot;images/hero-bg.jpg&quot;)"
+        ></div>
+        <div class="hero-content section d-flex align-items-center">
+          <div class="container text-center py-5">
+            <h1 class="heading-font-family text-15 fw-700 text-white mb-0">
+              Gallery
+            </h1>
+            <ul
+              class="breadcrumb d-inline-flex text-white bg-white bg-opacity-10 rounded-pill px-3 py-2 mt-3 mb-0"
+            >
+              <li><a href="index.html">Home</a></li>
+              <li class="active">Gallery</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div id="content" class="section">
+        <div class="container">
+          <div class="mx-auto text-center mb-5">
+            <p>
+              <span class="text-3 text-uppercase fw-600 rounded-pill border border-dark border-opacity-10 px-3 py-1">
+                Explore Our Property
+              </span>
+            </p>
+            <p class="text-4 text-body-secondary mx-auto" style="max-width: 700px;">
+              Take a visual tour of our. Browse our gallery to see our beautifully furnished apartments, modern living spaces, fully equipped kitchens, and premium facilities. All photos are from actual units at our <span data-location>Isolo, Lagos</span> location.
+            </p>
+          </div>
+          <div class="row g-4" id="galleryGrid"></div>
+          <div id="gallerySentinel" style="height: 1px"></div>
+          <div class="text-center py-4" id="galleryStatus"></div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer id="footer" class="footer-dark">
+        <div class="hero-wrap section pb-0">
+          <div class="hero-mask opacity-9 bg-black"></div>
+          <div
+            class="hero-bg hero-bg-scroll"
+            style="background-image: url(&quot;images/footer-bg.jpg&quot;)"
+          ></div>
+          <div class="hero-content">
+            <div class="container">
+              <div class="row gy-4">
+                <div class="col-sm-7 col-md-6 col-lg-4">
+                  <div class="mb-4">
+                    <a href="index.html"
+                      ><img
+                        src="images/logo-light.png"
+                        alt="Your Company"
+                    /></a>
+                  </div>
+                  <p class="text-3">
+                    Premium service apartments in the heart of <span data-location>Isolo, Lagos</span>.
+                    Experience the perfect blend of comfort, security, and
+                    affordability.
+                  </p>
+                </div>
+                <div class="col-sm-5 col-lg-4 ms-auto">
+                  <ul class="nav flex-column fw-500">
+                    <li class="nav-item">
+                      <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="flats.html">Apartments</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="facilities.html">Facilities</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="gallery.html">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="testimonials.html">Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="faqs.html">FAQs</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="my-tracking.html">My Booking</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="booking.html">Book Now</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                  </ul>
+                </div>
+                <div class="col-12 col-lg-4">
+                  <div class="d-flex gap-4 mb-3">
+                    <span class="text-7 me-1"
+                      ><i class="fa-solid fa-location-dot"></i
+                    ></span>
+                    <div class="text-3 lh-lg" data-contact-address>Address unavailable</div>
+                  </div>
+                  <div data-footer-contacts>Contact information unavailable</div>
+                </div>
+              </div>
+            </div>
+            <div class="footer-copyright">
+              <div class="container">
+                <p class="text-3 text-center mb-0">
+                  Copyright &copy; <span data-copyright-year>2026</span> Your Company. All Rights
+                  Reserved.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <a id="back-to-top" href="javascript:void(0)"
+      ><i class="fa-solid fa-arrow-up"></i
+    ></a>
+    <a
+      href="#" hidden
+      target="_blank"
+      class="whatsapp-float"
+      title="Chat on WhatsApp"
+      ><i class="fa-brands fa-whatsapp"></i
+    ></a>
+
+    <!-- Color Switcher -->
+    <div id="styles-switcher">
+      <button class="switcher-toggle">
+        <i class="fa-solid fa-palette"></i>
+      </button>
+      <h6 class="text-3 fw-600 mb-3">Theme Color</h6>
+      <ul>
+        <li data-color="0" class="tc-0" title="Gold"></li>
+        <li data-color="1" class="tc-1" title="Sage Green"></li>
+        <li data-color="2" class="tc-2" title="Terracotta"></li>
+        <li data-color="3" class="tc-3" title="Burgundy"></li>
+        <li data-color="4" class="tc-4" title="Teal"></li>
+        <li data-color="5" class="tc-5" title="Champagne Gold"></li>
+        <li data-color="6" class="tc-6" title="Forest Green"></li>
+        <li data-color="7" class="tc-7" title="Dusty Rose"></li>
+      </ul>
+    </div>
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/wow.min.js"></script>
+    <script src="js/lenis.min.js"></script>
+    <script src="js/swiper-bundle.min.js"></script>
+    <script src="js/glightbox.min.js"></script>
+    <script src="js/jarallax.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/color-switcher.js"></script>
+    <script>
+      $(function () {
+        var currentPage = 1;
+        var loading = false;
+        var hasMore = true;
+        var PAGE_SIZE = 16;
+        // Seed for deterministic random order (stable across reloads, different per page)
+        var RANDOM_SEED = 20260813;
+
+        function showSkeletons(count) {
+          var html = "";
+          for (var i = 0; i < count; i++) {
+            html +=
+              '<div class="col-md-4 col-lg-3"><div class="gallery-skeleton"><div class="skeleton-img"></div><div class="skeleton-caption"></div></div></div>';
+          }
+          $("#galleryGrid").append(html);
+        }
+
+        function removeSkeletons() {
+          $("#galleryGrid .gallery-skeleton").remove();
+        }
+
+        function loadPage(page, append) {
+          if (!append) {
+            $("#galleryGrid").empty();
+            showSkeletons(8);
+          } else {
+            showSkeletons(4);
+          }
+          loading = true;
+          $("#galleryStatus").html(
+            '<span class="text-body-secondary">Loading...</span>',
+          );
+
+          App.get(
+            "/gallery?page=" +
+              page +
+              "&limit=" +
+              PAGE_SIZE +
+              "&random=true&seed=" +
+              RANDOM_SEED,
+          )
+            .done(function (res) {
+              removeSkeletons();
+              if (
+                !res.success ||
+                !res.data ||
+                !res.data.images ||
+                res.data.images.length === 0
+              ) {
+                if (!append) {
+                  // Fallback to local
+                  loadLocalGallery();
+                } else {
+                  $("#galleryStatus").html(
+                    '<span class="text-body-secondary">All images loaded</span>',
+                  );
+                }
+                hasMore = false;
+                loading = false;
+                return;
+              }
+
+              var images = res.data.images;
+              var pagination = res.data.pagination;
+              hasMore = pagination.hasMore;
+
+              // Filter out hidden (inactive) images on client side too
+              var visible = images.filter(function (img) {
+                return img.isActive !== false;
+              });
+
+              // Randomly pick one image to use as the page header background
+              // (only on first load; subsequent pages keep the initial random bg)
+              if (visible.length > 0 && currentPage === 1) {
+                var heroImg =
+                  visible[Math.floor(Math.random() * visible.length)];
+                if (
+                  heroImg &&
+                  (heroImg.imageUrl || heroImg.thumbnailUrl) &&
+                  !$("#galleryHeroBg").attr("data-branding-hero")
+                ) {
+                  $("#galleryHeroBg").css(
+                    "background-image",
+                    "url('" + (heroImg.imageUrl || heroImg.thumbnailUrl) + "')",
+                  );
+                }
+              }
+
+              if (visible.length === 0 && !append) {
+                loadLocalGallery();
+                loading = false;
+                return;
+              }
+
+              var html = "";
+              $.each(visible, function (i, img) {
+                var imgUrl = img.thumbnailUrl || img.imageUrl;
+                html +=
+                  '<div class="col-md-4 col-lg-3"><div class="gallery-item">';
+                html +=
+                  '<a href="' +
+                  img.imageUrl +
+                  '" class="glightbox" data-gallery="app-gallery">';
+                html +=
+                  '<img src="' +
+                  imgUrl +
+                  '" alt="' +
+                  (img.alt || img.title || "Gallery") +
+                  '" loading="lazy" style="width:100%;height:280px;object-fit:cover;">';
+                html += "</a>";
+                html += '<div class="gallery-overlay">';
+                html +=
+                  '<h6 class="fw-600 mb-0">' + (img.title || "") + "</h6>";
+                if (img.flatName) {
+                  html +=
+                    '<p class="text-2 mb-0 text-white-50">' +
+                    img.flatName +
+                    "</p>";
+                }
+                html += "</div></div></div>";
+              });
+
+              if (append) {
+                $("#galleryGrid").append(html);
+              } else {
+                $("#galleryGrid").html(html);
+              }
+
+              if (!hasMore) {
+                $("#galleryStatus").html(
+                  '<span class="text-body-secondary">All images loaded</span>',
+                );
+              } else {
+                $("#galleryStatus").html("");
+              }
+
+              // Re-init glightbox for new images
+              if (typeof GLightbox !== "undefined") {
+                GLightbox({ selector: ".glightbox" });
+              }
+
+              loading = false;
+            })
+            .fail(function () {
+              removeSkeletons();
+              if (!append) {
+                loadLocalGallery();
+              }
+              loading = false;
+            });
+        }
+
+        function loadLocalGallery() {
+          var fallback = [
+            { title: "Executive 1-Bedroom", file: "rooms/room-1.jpg" },
+            { title: "Executive Living Area", file: "rooms/room-2.jpg" },
+            { title: "Deluxe Studio", file: "rooms/room-3.jpg" },
+            { title: "Deluxe Studio Kitchen", file: "rooms/room-3-v.jpg" },
+            { title: "Premium 2-Bedroom Suite", file: "rooms/room-4.jpg" },
+            { title: "Premium Living Room", file: "rooms/room-4-v.jpg" },
+            { title: "Premium Bedroom", file: "rooms/room-5.jpg" },
+            { title: "Premium Bathroom", file: "rooms/room-5-v.jpg" },
+          ];
+          var html = "";
+          $.each(fallback, function (i, img) {
+            html += '<div class="col-md-4 col-lg-3"><div class="gallery-item">';
+            html +=
+              '<a href="images/' +
+              img.file +
+              '" class="glightbox" data-gallery="app-gallery">';
+            html +=
+              '<img src="images/' +
+              img.file +
+              '" alt="' +
+              img.title +
+              '" loading="lazy" style="width:100%;height:280px;object-fit:cover;" sizes="(max-width: 768px) 100vw, (max-width: 992px) 50vw, 25vw">';
+            html += "</a>";
+            html +=
+              '<div class="gallery-overlay"><h6 class="fw-600 mb-0">' +
+              img.title +
+              "</h6></div>";
+            html += "</div></div>";
+          });
+          $("#galleryGrid").html(html);
+          $("#galleryStatus").html("");
+          if (typeof GLightbox !== "undefined")
+            GLightbox({ selector: ".glightbox" });
+          hasMore = false;
+        }
+
+        // Initial load
+        loadPage(1, false);
+
+        // Infinite scroll via IntersectionObserver
+        var sentinel = document.getElementById("gallerySentinel");
+        if (sentinel && window.IntersectionObserver) {
+          var observer = new IntersectionObserver(
+            function (entries) {
+              if (entries[0].isIntersecting && hasMore && !loading) {
+                currentPage++;
+                loadPage(currentPage, true);
+              }
+            },
+            { threshold: 0.1 },
+          );
+          observer.observe(sentinel);
+        } else {
+          // Fallback: scroll listener
+          $(window).on("scroll", function () {
+            if (
+              $(window).scrollTop() + $(window).height() >
+              $(document).height() - 300
+            ) {
+              if (hasMore && !loading) {
+                currentPage++;
+                loadPage(currentPage, true);
+              }
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

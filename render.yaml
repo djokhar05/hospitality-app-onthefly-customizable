@@ -1,0 +1,107 @@
+# Render Blueprint — Hospitality dev environment
+#
+# Three services from one repo (Render monorepo support via `rootDir`):
+#   hospitality-api-dev      → Node web service running backend/api/local-dev.ts
+#   hospitality-admin-dev    → static site (Vite build of frontend/admin)
+#   hospitality-website-dev  → static site (plain HTML/CSS/JS)
+#
+# Unlike Vercel, Render runs a real long-lived Node process, so `local-dev.ts`
+# — which already emulates API Gateway locally — works as the API server.
+#
+# Values marked `sync: false` are secrets: Render prompts for them on first
+# blueprint sync and never stores them in this file.
+
+services:
+  # ── API ────────────────────────────────────────────────────────
+  - type: web
+    name: hospitality-api-dev
+    runtime: node
+    plan: free
+    region: virginia
+    rootDir: backend/api
+    buildCommand: npm ci --include=dev
+    startCommand: npx tsx local-dev.ts
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22.14.0"
+      # local-dev.ts defaults these, but being explicit avoids surprises
+      - key: NODE_ENV
+        value: development
+      - key: ALLOW_ANY_OTP
+        value: "true"
+
+      # ── Database ────────────────────────────────────────────────
+      # CRITICAL: without this, lib/db.ts falls back to the prod DB name.
+      - key: DB_NAME
+        value: hospitality-dev
+      - key: MONGODB_URI
+        sync: false
+
+      # ── Redis ───────────────────────────────────────────────────
+      # MUST be a separate instance from production: rate-limit keys are not
+      # namespaced per environment (see lib/redis.ts).
+      - key: REDIS_URL
+        sync: false
+
+      # ── Auth ────────────────────────────────────────────────────
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_REFRESH_SECRET
+        sync: false
+
+      # ── Email (skipped while ALLOW_ANY_OTP=true) ────────────────
+      - key: EMAIL_FROM
+        value: Your Company <noreply@yourcompany.com>
+      - key: ADMIN_EMAIL
+        value: info@yourcompany.com
+      - key: RESEND_API_KEY
+        sync: false
+
+      # ── URLs used inside emails / redirects ─────────────────────
+      # Render service URLs are deterministic: https://<name>.onrender.com
+      # Update these if you had to pick different service names.
+      - key: WEBSITE_URL
+        value: https://hospitality-website-dev.onrender.com
+      - key: ADMIN_URL
+        value: https://hospitality-admin-dev.onrender.com
+
+      # ── Uploads ─────────────────────────────────────────────────
+      # Uses S3 for image uploads (configurable via env vars).
+      - key: AWS_EXECUTION_ENV
+        value: AWS_Lambda_nodejs20.x
+      - key: AWS_REGION
+        value: eu-west-2
+      - key: IMAGES_BUCKET
+        value: your-company-images
+      - key: STAGE
+        value: dev
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+
+  # ── Admin SPA ──────────────────────────────────────────────────
+  # Static sites are served from Render's global CDN, so `region` is not
+  # allowed here (the Blueprint validator rejects it).
+  - type: web
+    name: hospitality-admin-dev
+    runtime: static
+    rootDir: frontend/admin
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://hospitality-api-dev.onrender.com/prod
+    routes:
+      # SPA fallback so React Router deep links work on refresh
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+  # ── Public website (no build step) ─────────────────────────────
+  - type: web
+    name: hospitality-website-dev
+    runtime: static
+    rootDir: frontend/website
+    staticPublishPath: .

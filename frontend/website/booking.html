@@ -1,0 +1,2271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1.0, shrink-to-fit=no"
+    />
+    <link href="images/favicon.png" rel="icon" />
+    <title>Book Your Stay — Your Company, Isolo Lagos</title>
+    <meta name="description" content="Book a fully furnished service apartment in Isolo, Lagos directly online. Best rates guaranteed. Free WiFi, 24/7 security, air conditioning included." />
+    <link rel="canonical" href="https://yourcompany.com/booking.html" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yourcompany.com/booking.html" />
+    <meta property="og:title" content="Book Your Stay — Your Company, Lagos" />
+    <meta property="og:description" content="Book a fully furnished service apartment in Isolo, Lagos. Best rates guaranteed when you book directly." />
+    <meta property="og:image" content="https://yourcompany.com/images/booking-bg.png" />
+
+    <!-- Structured Data: Booking page -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Your Company — Online Booking",
+      "description": "Book a fully furnished service apartment in Isolo, Lagos directly online. Best rates guaranteed. Free WiFi, 24/7 security, air conditioning included.",
+      "url": "https://yourcompany.com/booking.html",
+      "image": "https://yourcompany.com/images/booking-bg.png",
+      "brand": {
+        "@type": "Brand",
+        "name": "Your Company"
+      },
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "NGN",
+        "availability": "https://schema.org/InStock",
+        "lowPrice": "45000",
+        "highPrice": "120000",
+        "offerCount": "4"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "120"
+      },
+      "potentialAction": {
+        "@type": "BookingAction",
+        "target": "https://yourcompany.com/booking.html",
+        "name": "Book Your Stay Now"
+      }
+    }
+    </script>
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="css/font-awesome/css/all.min.css"
+    />
+    <link rel="stylesheet" type="text/css" href="css/animate.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/swiper-bundle.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/glightbox.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/daterangepicker.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/stylesheet.css" />
+    <link rel="stylesheet" type="text/css" href="css/app.css" />
+    <style>
+      .bnk-confirm {
+        background: #f8f4ec;
+        border: 2px dashed rgba(201, 168, 106, 0.4);
+        border-radius: 16px;
+        padding: 24px;
+      }
+      .payment-method-option {
+        cursor: pointer;
+        border: 2px solid #dee2e6;
+        border-radius: 12px;
+        padding: 16px;
+        transition: all 0.2s;
+      }
+      .payment-method-option:hover,
+      .payment-method-option.active {
+        border-color: var(--primary-color);
+        background: rgba(201, 168, 106, 0.05);
+      }
+      .step-indicator {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 32px;
+      }
+      .step {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        background: #e9ecef;
+        color: #6c757d;
+      }
+      .step.active {
+        background: var(--primary-color);
+        color: white;
+      }
+      .step.done {
+        background: #28a745;
+        color: white;
+      }
+      .step-line {
+        width: 40px;
+        height: 2px;
+        background: #e9ecef;
+        margin-top: 19px;
+      }
+      .step-line.done {
+        background: #28a745;
+      }
+      .booking-step {
+        display: none;
+      }
+      .booking-step.active {
+        display: block;
+        animation: fadeIn 0.3s ease;
+      }
+      .field-error {
+        border-color: #dc3545 !important;
+      }
+      .field-error-msg {
+        color: #dc3545;
+        font-size: 12px;
+        margin-top: 4px;
+        display: none;
+      }
+      .booking-inline-loader {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 18px;
+        border-radius: 12px;
+        background: #f8f5ef;
+        color: #6b5d3c;
+        border: 1px solid rgba(201, 168, 106, 0.35);
+      }
+      .booking-inline-loader .spinner-border {
+        width: 1rem;
+        height: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="preloader">
+      <img src="images/loader.gif" alt="Loading..." />
+    </div>
+    <div id="main-wrapper">
+      <!-- Header -->
+      <header id="header" class="sticky-top-slide">
+        <nav
+          class="primary-menu navbar navbar-expand-lg bg-transparent border-bottom-0 text-3 fw-600 mt-3"
+        >
+          <div class="container">
+            <a class="logo" href="index.html"
+              ><img src="images/logo-lg.png" alt="Your Company"
+            /></a>
+            <div
+              id="header-nav"
+              class="collapse navbar-collapse justify-content-center"
+            >
+              <ul class="navbar-nav">
+                <li class="nav-item">
+                  <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link active" href="flats.html">Apartments</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="about.html">About</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="facilities.html">Facilities</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="my-tracking.html">My Booking</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="testimonials.html">Reviews</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="faqs.html">FAQs</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="contact.html">Contact</a>
+                </li>
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#">More</a>
+                  <ul class="dropdown-menu">
+                    <li>
+                      <a class="dropdown-item" href="gallery.html">Gallery</a>
+                    </li>
+                    <li>
+                      <a class="dropdown-item" href="services.html">Services</a>
+                    </li>
+                    <!-- <li><a class="dropdown-item" href="blog.html">Blog</a></li> -->
+                  </ul>
+                </li>
+              </ul>
+            </div>
+            <a
+              href="booking.html"
+              class="btn btn-new btn-primary text-capitalize rounded-pill text-nowrap ms-auto"
+            >
+              <span class="btn-text"><span>Book Now</span></span>
+              <span class="btn-icon"
+                ><i class="fa-solid fa-arrow-right"></i
+              ></span>
+            </a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#header-nav"
+            >
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <!-- Page Header -->
+      <section class="page-header hero-wrap" style="height: 600px">
+        <div class="hero-mask bg-dark opacity-6"></div>
+        <div
+          class="hero-bg"
+          style="background-image: url(&quot;images/booking-bg.png&quot;)"
+        ></div>
+        <div class="hero-content section d-flex align-items-center">
+          <div class="container text-center py-5">
+            <h1 class="heading-font-family text-15 fw-700 text-white mb-0">
+              Book Your Stay
+            </h1>
+            <ul
+              class="breadcrumb d-inline-flex text-white bg-white bg-opacity-10 rounded-pill px-3 py-2 mt-3 mb-0"
+            >
+              <li><a href="index.html">Home</a></li>
+              <li class="active">Booking</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div id="content" role="main" class="section">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-lg-10">
+              <!-- Booking intro text -->
+              <div class="text-center mb-4">
+                <p class="text-body-secondary mb-1">
+                  <span class="text-3 text-uppercase fw-600 rounded-pill border border-dark border-opacity-10 px-3 py-1">Simple & Secure</span>
+                </p>
+                <p class="text-4 text-body-secondary mb-0">
+                  Booking your stay at Your Company is easy. Just select your dates, choose your preferred apartment, fill in your details, and complete your reservation. You'll receive an instant confirmation and can track your booking anytime.
+                </p>
+              </div>
+              <!-- Step Indicator -->
+              <div class="step-indicator">
+                <div class="step active" id="step1Dot">1</div>
+                <div class="step-line" id="line1"></div>
+                <div class="step" id="step2Dot">2</div>
+                <div class="step-line" id="line2"></div>
+                <div class="step" id="step3Dot">3</div>
+              </div>
+              <div
+                id="savedBookingNotice"
+                class="alert alert-warning rounded-4 border-0 mb-4 d-none"
+                role="alert"
+              >
+                <div
+                  class="d-flex align-items-start justify-content-between gap-3"
+                >
+                  <div class="d-flex align-items-start gap-3">
+                    <i
+                      class="fa-solid fa-clock-rotate-left text-warning fs-5 mt-1"
+                    ></i>
+                    <div>
+                      <strong class="d-block mb-1"
+                        >Continuing from a saved booking</strong
+                      >
+                      <span
+                        id="savedBookingNoticeText"
+                        class="text-body-secondary small"
+                      ></span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    id="dismissSavedBookingNotice"
+                    class="btn btn-link btn-sm text-body-secondary p-0"
+                  >
+                    Dismiss
+                  </button>
+                </div>
+              </div>
+
+              <div
+                class="text-center mb-4"
+                id="restartBookingWrap"
+                style="display: none"
+              >
+                <button
+                  type="button"
+                  id="restartBookingBtn"
+                  class="btn btn-sm btn-outline-danger rounded-pill"
+                >
+                  <i class="fa-solid fa-rotate-left me-1"></i> Restart Booking
+                </button>
+                <small class="d-block text-body-secondary mt-1"
+                  >Clears your current selections and starts over</small
+                >
+              </div>
+
+              <!-- Step 1: Dates & Guests -->
+              <div class="booking-step active" id="step1">
+                <div class="booking-summary">
+                  <h3 class="heading-font-family text-6 fw-600 mb-4">
+                    Step 1 — Select Dates & Apartment
+                  </h3>
+                  <form id="step1Form">
+                    <div class="row g-4">
+                      <div class="col-md-3">
+                        <label class="form-label text-3 fw-600"
+                          >Check-In <span class="text-danger">*</span></label
+                        >
+                        <input
+                          type="text"
+                          id="bkCheckIn"
+                          class="form-control rounded-pill"
+                          required
+                          placeholder="Select date"
+                          readonly
+                        />
+                      </div>
+                      <div class="col-md-3">
+                        <label class="form-label text-3 fw-600"
+                          >Check-Out <span class="text-danger">*</span></label
+                        >
+                        <input
+                          type="text"
+                          id="bkCheckOut"
+                          class="form-control rounded-pill"
+                          required
+                          placeholder="Select date"
+                          readonly
+                        />
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label text-3 fw-600"
+                          >Apartment <span class="text-danger">*</span></label
+                        >
+                        <select
+                          id="bkFlat"
+                          class="form-select rounded-pill"
+                          required
+                        >
+                          <option value="">Select Apartment</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label text-3 fw-600"
+                          >Adults <span class="text-danger">*</span></label
+                        >
+                        <select
+                          id="bkAdults"
+                          class="form-select rounded-pill"
+                          required
+                        >
+                          <option value="1">1 Adult</option>
+                          <option value="2" selected>2 Adults</option>
+                          <option value="3">3 Adults</option>
+                          <option value="4">4 Adults</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label text-3 fw-600">Children</label>
+                        <select
+                          id="bkChildren"
+                          class="form-select rounded-pill"
+                        >
+                          <option value="0">0 Children</option>
+                          <option value="1">1 Child</option>
+                          <option value="2">2 Children</option>
+                          <option value="3">3 Children</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label text-3 fw-600"
+                          >Promo Code</label
+                        >
+                        <div class="input-group">
+                          <input
+                            type="text"
+                            id="bkPromo"
+                            class="form-control rounded-pill"
+                            placeholder="Optional"
+                          />
+                          <button
+                            type="button"
+                            id="applyPromoBtn"
+                            class="btn btn-outline-primary rounded-pill ms-2 text-nowrap"
+                          >
+                            Apply
+                          </button>
+                        </div>
+                      </div>
+                      <div class="col-12">
+                        <div
+                          id="promoResult"
+                          class="alert alert-success rounded-4 py-2 px-3 d-none"
+                        ></div>
+                        <div
+                          id="flatsLoadingState"
+                          class="booking-inline-loader d-none"
+                          role="status"
+                        >
+                          <span
+                            class="spinner-border spinner-border-sm text-primary"
+                            aria-hidden="true"
+                          ></span>
+                          <span>Loading available apartments...</span>
+                        </div>
+                        <div
+                          id="noFlatsState"
+                          class="alert alert-warning rounded-4 py-2 px-3 d-none"
+                        >
+                          No apartments are available for the selected dates.
+                          Please adjust your dates and try again.
+                        </div>
+                        <div
+                          id="availabilityMsg"
+                          class="alert alert-danger rounded-4 py-2 px-3 d-none"
+                        ></div>
+                      </div>
+                      <div class="col-12 d-flex justify-content-end">
+                        <button
+                          type="button"
+                          id="toStep2"
+                          class="btn btn-new btn-primary rounded-pill px-4"
+                        >
+                          <span class="btn-text"><span>Continue</span></span>
+                          <span class="btn-icon"
+                            ><i class="fa-solid fa-arrow-right"></i
+                          ></span>
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Step 2: Guest Details -->
+              <div class="booking-step" id="step2">
+                <div class="booking-summary">
+                  <h3 class="heading-font-family text-6 fw-600 mb-4">
+                    Step 2 — Your Details
+                  </h3>
+                  <form id="step2Form">
+                    <div class="row g-4">
+                      <div class="col-md-6">
+                        <label class="form-label text-3 fw-600"
+                          >Full Name <span class="text-danger">*</span></label
+                        >
+                        <input
+                          type="text"
+                          id="bkName"
+                          class="form-control rounded-pill"
+                          required
+                        />
+                        <div class="field-error-msg" id="errName">
+                          Please enter your full name
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label text-3 fw-600"
+                          >Phone Number
+                          <span class="text-danger">*</span></label
+                        >
+                        <input
+                          type="tel"
+                          id="bkPhone"
+                          class="form-control rounded-pill"
+                          required
+                          placeholder="+234..."
+                        />
+                        <div class="field-error-msg" id="errPhone">
+                          Please enter a valid phone number
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label text-3 fw-600"
+                          >Email Address (for confirmation & tracking)</label
+                        >
+                        <input
+                          type="email"
+                          id="bkEmail"
+                          class="form-control rounded-pill"
+                          placeholder="you@example.com"
+                        />
+                        <div class="field-error-msg" id="errEmail">
+                          Please enter a valid email address
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label text-3 fw-600"
+                          >Special Requests</label
+                        >
+                        <input
+                          type="text"
+                          id="bkRequests"
+                          class="form-control rounded-pill"
+                          placeholder="Late arrival, extra bedding, etc."
+                        />
+                      </div>
+                      <div class="col-12">
+                        <hr />
+                        <div class="row g-3">
+                          <div class="col-md-6">
+                            <p class="mb-1 fw-600">
+                              How did you hear about us?
+                            </p>
+                            <select
+                              id="bkSource"
+                              class="form-select rounded-pill"
+                            >
+                              <option value="google">Google Search</option>
+                              <option value="instagram">Instagram</option>
+                              <option value="whatsapp">WhatsApp</option>
+                              <option value="referral">Friend/Referral</option>
+                              <option value="returning">Returning Guest</option>
+                              <option value="other">Other</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-12 d-flex justify-content-between">
+                        <button
+                          type="button"
+                          id="backToStep1"
+                          class="btn btn-outline-secondary rounded-pill px-4"
+                        >
+                          Back
+                        </button>
+                        <button
+                          type="button"
+                          id="toStep3"
+                          class="btn btn-new btn-primary rounded-pill px-4"
+                        >
+                          <span class="btn-text"
+                            ><span>Continue to Payment</span></span
+                          >
+                          <span class="btn-icon"
+                            ><i class="fa-solid fa-arrow-right"></i
+                          ></span>
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Step 3: Payment & Confirmation -->
+              <div class="booking-step" id="step3">
+                <div class="row g-4">
+                  <div class="col-lg-7">
+                    <div class="booking-summary">
+                      <h3 class="heading-font-family text-6 fw-600 mb-4">
+                        Step 3 — Payment Method
+                      </h3>
+                      <p class="text-body-secondary text-3 mb-4">
+                        Our booking is confirmed after payment. Choose your
+                        preferred method below.
+                      </p>
+                      <div class="row g-3">
+                        <div class="col-12">
+                          <div
+                            class="payment-method-option active"
+                            data-method="bank"
+                          >
+                            <div class="d-flex align-items-center">
+                              <i
+                                class="fa-solid fa-building-columns text-primary fs-3 me-3"
+                              ></i>
+                              <div>
+                                <h5 class="fw-600 mb-0">Bank Transfer</h5>
+                                <small class="text-body-secondary"
+                                  >Direct transfer to our GTBank account</small
+                                >
+                              </div>
+                              <i
+                                class="fa-solid fa-circle-check ms-auto text-primary fs-4"
+                              ></i>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-12">
+                          <div class="payment-method-option" data-method="cash">
+                            <div class="d-flex align-items-center">
+                              <i
+                                class="fa-solid fa-money-bill-wave text-primary fs-3 me-3"
+                              ></i>
+                              <div>
+                                <h5 class="fw-600 mb-0">Cash at Check-in</h5>
+                                <small class="text-body-secondary"
+                                  >Pay in person when you arrive</small
+                                >
+                              </div>
+                              <i
+                                class="fa-solid fa-circle-check ms-auto text-primary fs-4"
+                                style="display: none"
+                              ></i>
+                            </div>
+                            <div
+                              class="mt-3 pt-3 border-top border-light"
+                              style="display: none"
+                              id="cashDisclaimer"
+                            >
+                              <p class="mb-0 text-3 text-body-secondary">
+                                <i
+                                  class="fa-solid fa-circle-exclamation me-1 text-warning"
+                                ></i>
+                                <strong>Please note:</strong> While we will do
+                                our best to hold your selected apartment,
+                                availability is not guaranteed until payment is
+                                confirmed. If the apartment is booked and paid
+                                for by another guest before your arrival, we may
+                                need to offer you an alternative unit of equal
+                                or greater value, subject to availability.
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div id="bankDetails" class="bnk-confirm mt-4">
+                        <h6 class="fw-700 mb-3">
+                          <i class="fa-solid fa-landmark me-2 text-primary"></i
+                          >Transfer to:
+                        </h6>
+                        <p class="mb-1">
+                          <strong>Bank:</strong>
+                          <span id="bkBankName">GTBank</span>
+                        </p>
+                        <p class="mb-1">
+                          <strong>Account Name:</strong>
+                          <span id="bkAcctName">Your Company</span>
+                        </p>
+                        <p class="mb-1">
+                          <strong>Account Number:</strong>
+                          <span id="bkAcctNumber">0123456789</span>
+                        </p>
+                        <p class="mb-0 mt-3 text-3 text-body-secondary">
+                          After transfer, upload your payment receipt below so
+                          we can confirm your booking faster.
+                        </p>
+                        <div class="mt-4">
+                          <label class="form-label fw-600"
+                            >Upload Payment Receipt
+                            <span class="text-danger">*</span></label
+                          >
+                          <input
+                            type="file"
+                            id="bkProofInput"
+                            accept="image/*"
+                            class="form-control rounded-pill"
+                            required
+                          />
+                          <div id="bkProofPreview" class="mt-2 d-none">
+                            <img
+                              id="bkProofPreviewImg"
+                              src=""
+                              class="rounded-4"
+                              style="
+                                max-width: 150px;
+                                max-height: 100px;
+                                object-fit: cover;
+                                border: 2px dashed #dee2e6;
+                                padding: 3px;
+                              "
+                            />
+                          </div>
+                          <div id="bkProofStatus" class="mt-2 text-3"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Booking Summary -->
+                  <div class="col-lg-5">
+                    <div class="booking-summary">
+                      <h3 class="heading-font-family text-6 fw-600 mb-4">
+                        Booking Summary
+                      </h3>
+                      <div
+                        id="bkSummaryFlat"
+                        class="d-flex align-items-center gap-3 mb-4"
+                      >
+                        <div class="skeleton skeleton-booking-img"></div>
+                        <div>
+                          <div class="skeleton skeleton-booking-name"></div>
+                          <div class="skeleton skeleton-booking-sub"></div>
+                        </div>
+                      </div>
+                      <dl class="price-breakdown mb-0">
+                        <div class="d-flex justify-content-between py-2">
+                          <dt>Guest</dt>
+                          <dd id="bkSummaryGuest">—</dd>
+                        </div>
+                        <div class="d-flex justify-content-between py-2">
+                          <dt>Check-in</dt>
+                          <dd id="bkSummaryCheckIn">—</dd>
+                        </div>
+                        <div class="d-flex justify-content-between py-2">
+                          <dt>Check-out</dt>
+                          <dd id="bkSummaryCheckOut">—</dd>
+                        </div>
+                        <div class="d-flex justify-content-between py-2">
+                          <dt>Adults</dt>
+                          <dd id="bkSummaryAdults">—</dd>
+                        </div>
+                        <div class="d-flex justify-content-between py-2">
+                          <dt>Children</dt>
+                          <dd id="bkSummaryChildren">—</dd>
+                        </div>
+                        <div class="d-flex justify-content-between py-2">
+                          <dt>Nights</dt>
+                          <dd id="bkNights">—</dd>
+                        </div>
+                        <div class="d-flex justify-content-between py-2">
+                          <dt>Rate / Night</dt>
+                          <dd id="bkRate">—</dd>
+                        </div>
+                        <div
+                          class="d-flex justify-content-between py-2"
+                          id="bkPromoRow"
+                          style="display: none"
+                        >
+                          <dt>Discount (<span id="bkPromoLabel"></span>)</dt>
+                          <dd id="bkDiscount">—</dd>
+                        </div>
+                        <div
+                          class="d-flex justify-content-between py-3 border-top fw-700"
+                        >
+                          <dt class="text-5">Total</dt>
+                          <dd id="bkTotal" class="text-5 text-primary">—</dd>
+                        </div>
+                      </dl>
+                      <div
+                        id="bkCheckInInfo"
+                        class="mt-4 p-3 rounded-4 bg-light-1 text-3"
+                      >
+                        <p class="mb-1">
+                          <i class="fa-solid fa-key me-2 text-primary"></i
+                          >Check-in: 2:00 PM
+                        </p>
+                        <p class="mb-1">
+                          <i
+                            class="fa-solid fa-right-from-bracket me-2 text-primary"
+                          ></i
+                          >Check-out: 12:00 PM
+                        </p>
+                        <p class="mb-0">
+                          <i
+                            class="fa-solid fa-info-circle me-2 text-primary"
+                          ></i
+                          >Free cancellation up to 48h before check-in.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="d-flex justify-content-between mt-4">
+                      <button
+                        type="button"
+                        id="backToStep2"
+                        class="btn btn-outline-secondary rounded-pill px-4"
+                      >
+                        Back
+                      </button>
+                      <button
+                        type="button"
+                        id="confirmBookingBtn"
+                        class="btn btn-new btn-primary rounded-pill px-4"
+                      >
+                        <span class="btn-text"
+                          ><span>Confirm Booking</span></span
+                        >
+                        <span class="btn-icon"
+                          ><i class="fa-solid fa-check"></i
+                        ></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Success -->
+              <div id="bookingSuccess" class="text-center py-5 d-none">
+                <div class="display-1 text-success mb-3">
+                  <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h2 class="heading-font-family text-10 fw-600 mb-3">
+                  Booking Received!
+                </h2>
+                <p class="text-4 text-body-secondary mb-4">
+                  Your booking reference is<br /><strong
+                    class="text-primary text-7 appointment-ref"
+                    id="newBookingRef"
+                    >—</strong
+                  >
+                </p>
+                <p class="text-body-secondary mb-4">
+                  We have sent your details to your email/WhatsApp. Please
+                  <strong>complete your payment within 24 hours</strong> to
+                  guarantee your stay.
+                </p>
+                <!-- Payment Actions (shown after booking for bank transfer) -->
+                <div
+                  id="successPaymentActions"
+                  class="text-start mx-auto d-none"
+                  style="max-width: 500px"
+                >
+                  <hr />
+                  <h5 class="fw-700 mb-3">
+                    <i class="fa-solid fa-credit-card me-2 text-primary"></i
+                    >Payment
+                  </h5>
+                  <div id="successBankDetails" class="bnk-confirm mb-4">
+                    <h6 class="fw-700 mb-3">
+                      <i class="fa-solid fa-landmark me-2 text-primary"></i
+                      >Transfer to:
+                    </h6>
+                    <p class="mb-1"><strong>Bank:</strong> GTBank</p>
+                    <p class="mb-1">
+                      <strong>Account Name:</strong> Your Company
+                    </p>
+                    <p class="mb-1">
+                      <strong>Account Number:</strong> 0123456789
+                    </p>
+                  </div>
+                  <div class="mb-4">
+                    <label class="form-label fw-600"
+                      >Upload Payment Receipt (optional)</label
+                    >
+                    <input
+                      type="file"
+                      id="successProofInput"
+                      accept="image/*"
+                      class="form-control rounded-pill"
+                    />
+                    <div id="successProofPreview" class="mt-2 d-none">
+                      <img
+                        id="successProofPreviewImg"
+                        src=""
+                        class="rounded-4"
+                        style="
+                          max-width: 150px;
+                          max-height: 100px;
+                          object-fit: cover;
+                          border: 2px dashed #dee2e6;
+                          padding: 3px;
+                        "
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      id="successUploadBtn"
+                      class="btn btn-outline-primary rounded-pill btn-sm mt-2"
+                    >
+                      <i class="fa-solid fa-upload me-1"></i> Upload Receipt
+                    </button>
+                    <div id="successUploadStatus" class="mt-2 text-3"></div>
+                  </div>
+                </div>
+                <p class="text-body-secondary mt-4 mb-4">
+                  Use your booking reference to
+                  <a href="my-tracking.html" class="fw-600"
+                    >track your booking</a
+                  >.
+                </p>
+                <div class="d-flex justify-content-center gap-3">
+                  <a
+                    href="my-tracking.html"
+                    class="btn btn-outline-primary rounded-pill px-4"
+                    >Track My Booking</a
+                  >
+                  <a
+                    href="index.html"
+                    class="btn btn-new btn-primary rounded-pill px-4"
+                    >Back to Home</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer id="footer" class="footer-dark">
+        <div class="hero-wrap section pb-0">
+          <div class="hero-mask opacity-9 bg-black"></div>
+          <div
+            class="hero-bg hero-bg-scroll"
+            style="background-image: url(&quot;images/footer-bg.jpg&quot;)"
+          ></div>
+          <div class="hero-content">
+            <div class="container">
+              <div class="row gy-4">
+                <div class="col-sm-7 col-md-6 col-lg-4">
+                  <div class="mb-4">
+                    <a href="index.html"
+                      ><img
+                        src="images/logo-light.png"
+                        alt="Your Company"
+                    /></a>
+                  </div>
+                  <p class="text-3">
+                    Premium service apartments in the heart of <span data-location>Isolo, Lagos</span>.
+                    Experience the perfect blend of comfort, security, and
+                    affordability.
+                  </p>
+                </div>
+                <div class="col-sm-5 col-lg-4 ms-auto">
+                  <ul class="nav flex-column fw-500">
+                    <li class="nav-item">
+                      <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="flats.html">Apartments</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="facilities.html">Facilities</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="gallery.html">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="testimonials.html">Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="faqs.html">FAQs</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="my-tracking.html">My Booking</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="booking.html">Book Now</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                  </ul>
+                </div>
+                <div class="col-12 col-lg-4">
+                  <div class="d-flex gap-4 mb-3">
+                    <span class="text-7 me-1"
+                      ><i class="fa-solid fa-location-dot"></i
+                    ></span>
+                    <div class="text-3 lh-lg" data-contact-address>Address unavailable</div>
+                  </div>
+                  <div data-footer-contacts>Contact information unavailable</div>
+                </div>
+              </div>
+            </div>
+            <div class="footer-copyright">
+              <div class="container">
+                <p class="text-3 text-center mb-0">
+                  Copyright &copy; <span data-copyright-year>2026</span> Your Company.
+                  All Rights Reserved.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <a id="back-to-top" href="javascript:void(0)"
+      ><i class="fa-solid fa-arrow-up"></i
+    ></a>
+    <a
+      href="#" hidden
+      target="_blank"
+      class="whatsapp-float"
+      title="Chat on WhatsApp"
+      ><i class="fa-brands fa-whatsapp"></i
+    ></a>
+
+    <!-- Color Switcher -->
+    <div id="styles-switcher">
+      <button class="switcher-toggle">
+        <i class="fa-solid fa-palette"></i>
+      </button>
+      <h6 class="text-3 fw-600 mb-3">Theme Color</h6>
+      <ul>
+        <li data-color="0" class="tc-0" title="Gold"></li>
+        <li data-color="1" class="tc-1" title="Sage Green"></li>
+        <li data-color="2" class="tc-2" title="Terracotta"></li>
+        <li data-color="3" class="tc-3" title="Burgundy"></li>
+        <li data-color="4" class="tc-4" title="Teal"></li>
+        <li data-color="5" class="tc-5" title="Champagne Gold"></li>
+        <li data-color="6" class="tc-6" title="Forest Green"></li>
+        <li data-color="7" class="tc-7" title="Dusty Rose"></li>
+      </ul>
+    </div>
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/wow.min.js"></script>
+    <script src="js/lenis.min.js"></script>
+    <script src="js/swiper-bundle.min.js"></script>
+    <script src="js/glightbox.min.js"></script>
+    <script src="js/jarallax.min.js"></script>
+    <script src="js/moment.min.js"></script>
+    <script src="js/daterangepicker.min.js"></script>
+    <script src="js/daterangepicker-custom.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/color-switcher.js"></script>
+    <script>
+      window.setPendingConfirmationState = function () {
+        console.log(
+          "setPendingConfirmationState: replacing payment section with pending confirmation",
+        );
+        $("#successPaymentActions")
+          .data("state", "review")
+          .removeClass("d-none")
+          .html(
+            '<div class="alert alert-info rounded-4 px-3 py-3 mb-0"><i class="fa-solid fa-circle-info me-2"></i><strong>Payment uploaded.</strong> Your payment is pending confirmation. We will review your receipt and update your booking status shortly.</div>',
+          );
+      };
+
+      // Bank details cache — populated on page load from API
+      window.bankDetails = null;
+
+      // Fetch bank details from server and update UI
+      window.loadBankDetails = function () {
+        return App.get("/settings/bank-details")
+          .done(function (res) {
+            if (res.success && res.data) {
+              window.bankDetails = res.data;
+              // Step 3 form bank details
+              $("#bkBankName").text(res.data.bankName);
+              $("#bkAcctName").text(res.data.accountName);
+              $("#bkAcctNumber").text(res.data.accountNumber);
+              console.log("Bank details loaded from server:", res.data);
+            }
+          })
+          .fail(function () {
+            // Keep hardcoded defaults on failure
+            console.log(
+              "Could not fetch bank details, using defaults from HTML",
+            );
+          });
+      };
+
+      // Render bank details into the success section
+      window.renderSuccessBankDetails = function () {
+        var data = window.bankDetails;
+        if (!data) {
+          // Fallback to step 3 values if API hasn't loaded
+          data = {
+            bankName: $("#bkBankName").text(),
+            accountName: $("#bkAcctName").text(),
+            accountNumber: $("#bkAcctNumber").text(),
+          };
+        }
+        $("#successBankDetails").html(
+          '<h6 class="fw-700 mb-3"><i class="fa-solid fa-landmark me-2 text-primary"></i>Transfer to:</h6>' +
+            '<p class="mb-1"><strong>Bank:</strong> ' +
+            escapeHtml(data.bankName) +
+            "</p>" +
+            '<p class="mb-1"><strong>Account Name:</strong> ' +
+            escapeHtml(data.accountName) +
+            "</p>" +
+            '<p class="mb-1"><strong>Account Number:</strong> ' +
+            escapeHtml(data.accountNumber) +
+            "</p>",
+        );
+      };
+
+      // Simple HTML escaping helper
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      window.getActionOtpApproval = function (action, bookingRef) {
+        try {
+          var key =
+            "app_otp_approval_" +
+            action +
+            "_" +
+            String(bookingRef || "").toUpperCase();
+          var saved = JSON.parse(localStorage.getItem(key) || "null");
+          if (!saved || !saved.otp || !saved.expiresAt) return null;
+          if (Date.now() > Number(saved.expiresAt)) {
+            localStorage.removeItem(key);
+            return null;
+          }
+          return saved;
+        } catch (e) {
+          return null;
+        }
+      };
+
+      window.setActionOtpApproval = function (action, bookingRef, otp, ttlMs) {
+        try {
+          var key =
+            "app_otp_approval_" +
+            action +
+            "_" +
+            String(bookingRef || "").toUpperCase();
+          localStorage.setItem(
+            key,
+            JSON.stringify({
+              otp: otp,
+              expiresAt: Date.now() + (ttlMs || 3600000),
+            }),
+          );
+        } catch (e) {}
+      };
+
+      window.clearActionOtpApproval = function (action, bookingRef) {
+        try {
+          var key =
+            "app_otp_approval_" +
+            action +
+            "_" +
+            String(bookingRef || "").toUpperCase();
+          localStorage.removeItem(key);
+        } catch (e) {}
+      };
+
+      window.renderBookingSuccess = function (ref) {
+        var saved = {};
+        try {
+          saved = JSON.parse(
+            sessionStorage.getItem("app_booking_success_data") || "{}",
+          );
+        } catch (e) {}
+        var paymentMethod = saved.paymentMethod === "cash" ? "cash" : "bank";
+        var paymentStatus = String(
+          saved.paymentStatus || "pending",
+        ).toLowerCase();
+        $("#savedBookingNotice").addClass("d-none");
+        $(".booking-step").removeClass("active");
+        $(".step-indicator").hide();
+        $("#restartBookingWrap").hide();
+        $("#newBookingRef").text(ref);
+        $("#bookingSuccess").removeClass("d-none");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        if (
+          saved.proofUploaded ||
+          paymentStatus === "paid" ||
+          paymentStatus === "confirmed" ||
+          $("#successPaymentActions").data("state") === "review"
+        ) {
+          window.setPendingConfirmationState();
+          return;
+        }
+
+        if (paymentMethod === "cash") {
+          $("#successPaymentActions").removeClass("d-none");
+          window.renderSuccessBankDetails();
+          $("#successProofInput").closest(".mb-4").show();
+          $("#successUploadStatus").empty();
+          $("#successPaymentActions")
+            .find(".alert-warning.payment-note")
+            .remove();
+          $("#successPaymentActions").prepend(
+            '<div class="alert alert-warning payment-note rounded-4 px-3 py-3 mb-4"><i class="fa-solid fa-circle-exclamation me-2"></i><strong>Cash payment selected:</strong> Please pay now to secure your stay and keep this apartment reserved for you. After payment, upload your receipt below and we will mark it as paid.</div>',
+          );
+          $("#successBankDetails").html(
+            '<div class="alert alert-light border rounded-4 mb-0"><i class="fa-solid fa-money-bill-wave me-2 text-primary"></i>Cash payment selected. Please pay at check-in or before arrival to guarantee the room is held for you.</div>',
+          );
+        } else {
+          // Pay instantly (bank transfer) — just show success + ref, no payment section
+          $("#successPaymentActions").addClass("d-none");
+        }
+      };
+      $(function () {
+        var state = {
+          flat: null,
+          nights: 0,
+          rate: 0,
+          discount: 0,
+          promoCode: null,
+          promoType: null,
+          promoValue: 0,
+          total: 0,
+        };
+
+        // Pre-fill from query params
+        var params = App.getParams();
+
+        // Load bank details from the server (updates step 3 form in place)
+        window.loadBankDetails();
+
+        function setPendingConfirmationState() {
+          console.log(
+            "setPendingConfirmationState: replacing payment section with pending confirmation",
+          );
+          $("#successPaymentActions")
+            .data("state", "review")
+            .removeClass("d-none")
+            .html(
+              '<div class="alert alert-info rounded-4 px-3 py-3 mb-0"><i class="fa-solid fa-circle-info me-2"></i><strong>Payment uploaded.</strong> Your payment is pending confirmation. We will review your receipt and update your booking status shortly.</div>',
+            );
+          $("#successBankDetails").hide();
+        }
+
+        // ── Success page detection ─────────────────────────────
+        if (params.success === "1" && params.ref) {
+          var ref = params.ref;
+          window.renderBookingSuccess(ref);
+
+          var successProofUrl = "";
+
+          // Receipt preview
+          $("#successProofInput").on("change", function () {
+            var file = this.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function (e) {
+              $("#successProofPreviewImg").attr("src", e.target.result);
+              $("#successProofPreview").removeClass("d-none");
+            };
+            reader.readAsDataURL(file);
+          });
+
+          // Upload receipt
+          $("#successUploadBtn").on("click", function () {
+            var file = $("#successProofInput")[0].files[0];
+            if (!file) {
+              App.toast("Please select a file first.", "error");
+              return;
+            }
+            var btn = $(this);
+            btn.prop("disabled", true).text("Uploading...");
+            var reader = new FileReader();
+            reader.onload = function (e) {
+              App.post("/bookings/upload-proof", {
+                bookingRef: ref,
+                image: e.target.result,
+              })
+                .done(function (res) {
+                  console.log("upload-proof response", res);
+                  if (res.success) {
+                    successProofUrl = res.data?.url || "";
+                    var stored = {};
+                    try {
+                      stored = JSON.parse(
+                        sessionStorage.getItem(
+                          "app_booking_success_data",
+                        ) || "{}",
+                      );
+                    } catch (e) {}
+                    stored.ref = ref;
+                    stored.paymentMethod = stored.paymentMethod || "bank";
+                    stored.paymentStatus = "paid";
+                    stored.proofUploaded = true;
+                    sessionStorage.setItem(
+                      "app_booking_success_data",
+                      JSON.stringify(stored),
+                    );
+                    console.log("saved receipt state after upload:", stored);
+                    window.setPendingConfirmationState();
+                  }
+                })
+                .fail(function () {
+                  $("#successUploadStatus").html(
+                    '<span class="text-danger">Upload failed. Try again.</span>',
+                  );
+                })
+                .always(function () {
+                  btn
+                    .prop("disabled", false)
+                    .html(
+                      '<i class="fa-solid fa-upload me-1"></i> Upload Receipt',
+                    );
+                });
+            };
+            reader.readAsDataURL(file);
+          });
+
+          return;
+        }
+        var preFlatId = params.flatId || "";
+        var preCheckIn = params.checkIn || "";
+        var preCheckOut = params.checkOut || "";
+        var preAdults = params.adults || "2";
+
+        // Helper: format Date to DD/MM/YYYY
+        function fmtDate(d) {
+          return (
+            ("0" + d.getDate()).slice(-2) +
+            "/" +
+            ("0" + (d.getMonth() + 1)).slice(-2) +
+            "/" +
+            d.getFullYear()
+          );
+        }
+
+        // Helper: parse DD/MM/YYYY to Date
+        function parseDate(str) {
+          var p = str.split("/");
+          return new Date(p[2], p[1] - 1, p[0]);
+        }
+
+        // Helper: DD/MM/YYYY to ISO YYYY-MM-DD
+        function toISO(str) {
+          var p = str.split("/");
+          return p[2] + "-" + p[1] + "-" + p[0];
+        }
+
+        // Get current check-in/check-out values (DD/MM/YYYY or empty)
+        function getCheckInVal() {
+          return $("#bkCheckIn").val().trim();
+        }
+        function getCheckOutVal() {
+          return $("#bkCheckOut").val().trim();
+        }
+
+        var flatCapacities = {}; // { id: capacity }
+        var flatsReqCounter = 0; // Guard against stale responses
+
+        function loadFlats(checkIn, checkOut) {
+          var reqId = ++flatsReqCounter;
+          var url = "/flats";
+          var hasDateFilter = !!(checkIn && checkOut);
+          if (hasDateFilter)
+            url += "?checkIn=" + checkIn + "&checkOut=" + checkOut;
+          // Preserve the currently selected flat across refetches
+          var prevSelected = $("#bkFlat").val() || preFlatId || "";
+          $("#flatsLoadingState").removeClass("d-none");
+          $("#noFlatsState").addClass("d-none");
+          $("#step1Form").show();
+          App.get(url)
+            .done(function (res) {
+              // Ignore stale responses from earlier requests
+              if (reqId !== flatsReqCounter) return;
+              $("#flatsLoadingState").addClass("d-none");
+              if (res.success && res.data.flats) {
+                flatCapacities = {};
+                var flats = res.data.flats || [];
+                if (!flats.length) {
+                  $("#bkFlat").html(
+                    '<option value="">Select Apartment</option>',
+                  );
+                  $("#bkSummaryFlat").html(
+                    '<div class="skeleton skeleton-booking-img"></div><div class="ms-3"><div class="skeleton skeleton-booking-name"></div><div class="skeleton skeleton-booking-sub mt-2"></div></div>',
+                  );
+                  state.rate = 0;
+                  state.nights = 0;
+                  state.total = 0;
+                  $("#availabilityMsg").addClass("d-none");
+                  $("#noFlatsState").removeClass("d-none");
+                  $("#step1Form").hide();
+                  return;
+                }
+                var opts = '<option value="">Select Apartment</option>';
+                $.each(flats, function (i, f) {
+                  flatCapacities[f.id] = f.capacity || 2;
+                  // Compare as strings to avoid type mismatches
+                  var selected =
+                    String(f.id) === String(prevSelected) ? " selected" : "";
+                  opts +=
+                    '<option value="' +
+                    f.id +
+                    '" data-price="' +
+                    f.pricePerNight +
+                    '" data-name="' +
+                    f.name +
+                    '" data-img="' +
+                    ((f.featuredImages && f.featuredImages[0]) ||
+                      "images/rooms/room-1.jpg") +
+                    '"' +
+                    selected +
+                    ">" +
+                    f.name +
+                    " — " +
+                    App.naira(f.pricePerNight) +
+                    "/night</option>";
+                });
+                $("#bkFlat").html(opts);
+                $("#noFlatsState").addClass("d-none");
+                $("#step1Form").show();
+                // Preserve the previous selection if it's still available
+                if (prevSelected) {
+                  var stillAvailable = flats.some(function (f) {
+                    return String(f.id) === String(prevSelected);
+                  });
+                  if (stillAvailable) {
+                    $("#bkFlat").val(prevSelected);
+                  } else {
+                    // Previously selected flat is no longer available for these dates
+                    state.rate = 0;
+                    state.nights = 0;
+                    state.total = 0;
+                    $("#bkFlat").val("");
+                    $("#bkSummaryFlat").html(
+                      '<div class="skeleton skeleton-booking-img"></div><div class="ms-3"><div class="skeleton skeleton-booking-name"></div><div class="skeleton skeleton-booking-sub mt-2"></div></div>',
+                    );
+                    $("#availabilityMsg")
+                      .removeClass("d-none")
+                      .text(
+                        "This apartment is no longer available for the selected dates. Please choose another.",
+                      );
+                  }
+                }
+                // Update the summary and capacity dropdowns
+                onFlatChange();
+                updateCapacityDropdowns();
+              }
+            })
+            .fail(function () {
+              $("#flatsLoadingState").addClass("d-none");
+              App.toast(
+                "Unable to load apartments. Please check your connection and try again.",
+                "error",
+              );
+            });
+        }
+
+        // Update adults/children dropdowns based on selected flat's capacity
+        function updateCapacityDropdowns() {
+          var flatId = $("#bkFlat").val();
+          var capacity = flatCapacities[flatId] || 2;
+          var $adults = $("#bkAdults");
+          var $children = $("#bkChildren");
+          var currentAdults = parseInt($adults.val()) || 2;
+          var currentChildren = parseInt($children.val()) || 0;
+
+          // Adults: 1 to capacity
+          var adultHtml = "";
+          for (var i = 1; i <= capacity; i++) {
+            adultHtml +=
+              '<option value="' +
+              i +
+              '"' +
+              (i === Math.min(currentAdults, capacity) ? " selected" : "") +
+              ">" +
+              i +
+              " Adult" +
+              (i > 1 ? "s" : "") +
+              "</option>";
+          }
+          $adults.html(adultHtml);
+
+          // Children: 0 to capacity
+          var childHtml = "";
+          for (var i = 0; i <= capacity; i++) {
+            childHtml +=
+              '<option value="' +
+              i +
+              '"' +
+              (i === Math.min(currentChildren, capacity) ? " selected" : "") +
+              ">" +
+              i +
+              " Child" +
+              (i !== 1 ? "ren" : "") +
+              "</option>";
+          }
+          $children.html(childHtml);
+        }
+
+        // Validate total guests don't exceed capacity
+        function validateGuestCount() {
+          var flatId = $("#bkFlat").val();
+          if (!flatId) return true;
+          var capacity = flatCapacities[flatId] || 2;
+          var adults = parseInt($("#bkAdults").val()) || 0;
+          var children = parseInt($("#bkChildren").val()) || 0;
+          var total = adults + children;
+          if (total > capacity) {
+            $("#availabilityMsg")
+              .removeClass("d-none")
+              .text(
+                "Total guests (" +
+                  total +
+                  ") exceeds the maximum capacity of " +
+                  capacity +
+                  " for this apartment. Please reduce the number of adults or children.",
+              );
+            return false;
+          }
+          $("#availabilityMsg").addClass("d-none");
+          return true;
+        }
+
+        // Bind guest count validation
+        $("#bkAdults, #bkChildren").on("change", function () {
+          validateGuestCount();
+          saveState();
+        });
+
+        // Initialize separate date pickers for check-in and check-out
+        function initDatePickers() {
+          var $ci = $("#bkCheckIn");
+          var $co = $("#bkCheckOut");
+
+          $ci.daterangepicker(
+            {
+              singleDatePicker: true,
+              autoApply: true,
+              minDate: moment(),
+              autoUpdateInput: false,
+              locale: { format: "DD/MM/YYYY" },
+            },
+            function (start) {
+              $ci.val(start.format("DD/MM/YYYY"));
+              // Set checkout min date to same as check-in
+              $co.data("daterangepicker").setStartDate(start);
+              $co.data("daterangepicker").minDate = start;
+              $co.data("daterangepicker").updateView();
+              // If checkout is before or same as check-in, clear it
+              var coVal = getCheckOutVal();
+              if (coVal) {
+                var coDate = parseDate(coVal);
+                if (coDate <= start.toDate()) {
+                  $co.val("");
+                }
+              }
+              onDatesChanged();
+              saveState();
+            },
+          );
+
+          $co.daterangepicker(
+            {
+              singleDatePicker: true,
+              autoApply: true,
+              minDate: moment(),
+              autoUpdateInput: false,
+              locale: { format: "DD/MM/YYYY" },
+            },
+            function (end) {
+              $co.val(end.format("DD/MM/YYYY"));
+              onDatesChanged();
+              saveState();
+            },
+          );
+        }
+
+        // Called whenever check-in or check-out changes
+        function onDatesChanged() {
+          var ci = getCheckInVal();
+          var co = getCheckOutVal();
+          if (ci && co) {
+            var ciDate = parseDate(ci);
+            var coDate = parseDate(co);
+            if (coDate <= ciDate) {
+              $("#availabilityMsg")
+                .removeClass("d-none")
+                .text("Check-out must be after check-in.");
+              return;
+            }
+            $("#availabilityMsg").addClass("d-none");
+            // Refetch available apartments with new dates
+            loadFlats(toISO(ci), toISO(co));
+          }
+          calculateSummary();
+        }
+
+        // Initialize the two separate date pickers FIRST so daterangepicker data is available
+        initDatePickers();
+
+        // Load flats (initial)
+        loadFlats(preCheckIn, preCheckOut);
+
+        // Pre-fill dates from query params (after date pickers are initialized)
+        if (preCheckIn && preCheckOut) {
+          var ciDate = new Date(preCheckIn + "T00:00:00");
+          var coDate = new Date(preCheckOut + "T00:00:00");
+          $("#bkCheckIn").val(fmtDate(ciDate));
+          $("#bkCheckOut").val(fmtDate(coDate));
+          // Set the daterangepicker internal state
+          var $ci = $("#bkCheckIn");
+          var $co = $("#bkCheckOut");
+          if ($ci.data("daterangepicker")) {
+            $ci.data("daterangepicker").setStartDate(ciDate);
+          }
+          if ($co.data("daterangepicker")) {
+            $co.data("daterangepicker").setStartDate(coDate);
+            $co.data("daterangepicker").minDate = moment(ciDate);
+            $co.data("daterangepicker").updateView();
+          }
+          calculateSummary();
+        }
+        $("#bkAdults").val(preAdults);
+
+        function onFlatChange() {
+          var opt = $("#bkFlat option:selected");
+          if (opt.val()) {
+            var img = opt.data("img");
+            var name = opt.data("name");
+            state.rate = Number(opt.data("price"));
+            $("#bkSummaryFlat").html(
+              '<img src="' +
+                img +
+                '" class="rounded-4" style="width:80px;height:60px;object-fit:cover;" alt="' +
+                name +
+                '">' +
+                '<div><h5 class="fw-600 mb-0">' +
+                name +
+                '</h5><small class="text-body-secondary">' +
+                App.naira(state.rate) +
+                " / night</small></div>",
+            );
+            calculateSummary();
+          }
+        }
+
+        $("#bkFlat").on("change", function () {
+          onFlatChange();
+          updateCapacityDropdowns();
+          validateGuestCount();
+        });
+
+        // Promo code
+        $("#applyPromoBtn").on("click", function () {
+          var code = $("#bkPromo").val().trim().toUpperCase();
+          if (!code) return;
+          App.post("/promo-codes/validate", { code: code })
+            .done(function (res) {
+              if (res.success) {
+                state.promoCode = code;
+                state.promoType = res.data.discountType;
+                state.promoValue = res.data.discountValue;
+                $("#promoResult")
+                  .removeClass("d-none")
+                  .html(
+                    '<i class="fa-solid fa-circle-check me-2"></i>Promo code <strong>' +
+                      code +
+                      "</strong> applied!",
+                  );
+                calculateSummary();
+              }
+            })
+            .fail(function (xhr) {
+              $("#promoResult").addClass("d-none");
+              var msg = "Invalid promo code";
+              try {
+                msg = xhr.responseJSON.error.message;
+              } catch (e) {}
+              App.toast(msg, "error");
+            });
+        });
+
+        function calculateSummary() {
+          var ci = getCheckInVal();
+          var co = getCheckOutVal();
+          // Update the step 3 summary details
+          if (ci) {
+            $("#bkSummaryCheckIn").text(ci);
+          } else {
+            $("#bkSummaryCheckIn").text("—");
+          }
+          if (co) {
+            $("#bkSummaryCheckOut").text(co);
+          } else {
+            $("#bkSummaryCheckOut").text("—");
+          }
+          $("#bkSummaryAdults").text($("#bkAdults").val() || "—");
+          $("#bkSummaryChildren").text($("#bkChildren").val() || "0");
+
+          if (!ci || !co || !state.rate) {
+            // Reset summary if incomplete
+            if (!ci || !co) {
+              state.nights = 0;
+              state.total = 0;
+              $("#bkNights").text("—");
+              $("#bkTotal").text("—");
+            }
+            return;
+          }
+          var ciDate = parseDate(ci);
+          var coDate = parseDate(co);
+          if (coDate <= ciDate) {
+            $("#availabilityMsg")
+              .removeClass("d-none")
+              .text("Check-out must be after check-in.");
+            return;
+          }
+          $("#availabilityMsg").addClass("d-none");
+          state.nights = Math.round((coDate - ciDate) / 86400000);
+          var subtotal = state.rate * state.nights;
+
+          // Discount
+          state.discount = 0;
+          if (state.promoCode) {
+            if (state.promoType === "percent")
+              state.discount = (subtotal * state.promoValue) / 100;
+            else state.discount = state.promoValue;
+            if (state.discount > subtotal) state.discount = subtotal;
+            $("#bkPromoRow").show();
+            $("#bkPromoLabel").text(state.promoCode);
+            $("#bkDiscount").text("-" + App.naira(state.discount));
+          } else {
+            $("#bkPromoRow").hide();
+          }
+
+          state.total = Math.round(subtotal - state.discount);
+          $("#bkNights").text(
+            state.nights + (state.nights > 1 ? " nights" : " night"),
+          );
+          $("#bkRate").text(App.naira(state.rate));
+          $("#bkTotal").text(App.naira(state.total));
+        }
+
+        // Step navigation
+        function goToStep(step) {
+          $(".booking-step").removeClass("active");
+          $("#step" + step).addClass("active");
+          $(".step").removeClass("active done");
+          $(".step-line").removeClass("done");
+          if (step >= 1)
+            $("#step1Dot").addClass(step === 1 ? "active" : "done");
+          if (step >= 2) {
+            $("#step2Dot").addClass(step === 2 ? "active" : "done");
+            $("#line1").addClass("done");
+          }
+          if (step >= 3) {
+            $("#step3Dot").addClass("active");
+            $("#line2").addClass("done");
+          }
+          // Show "Restart Booking" button on steps 2 and 3
+          if (step >= 2) {
+            $("#restartBookingWrap").show();
+          } else {
+            $("#restartBookingWrap").hide();
+          }
+          // Scroll to the booking panel, not to top
+          var target = $("#step" + step);
+          if (target.length) {
+            $("html, body").animate(
+              { scrollTop: target.offset().top - 120 },
+              300,
+            );
+          }
+        }
+
+        // Prevent form submission (Enter key) from refreshing the page
+        $("#step1Form").on("submit", function (e) {
+          e.preventDefault();
+          return false;
+        });
+        $("#step2Form").on("submit", function (e) {
+          e.preventDefault();
+          return false;
+        });
+
+        $("#toStep2").on("click", function () {
+          if (!$("#step1Form")[0].checkValidity()) {
+            $("#step1Form")[0].reportValidity();
+            return;
+          }
+          if (!state.nights || !state.total) {
+            App.toast("Please select apartment and valid dates", "error");
+            return;
+          }
+          goToStep(2);
+        });
+
+        $("#backToStep1").on("click", function () {
+          goToStep(1);
+        });
+        $("#backToStep2").on("click", function () {
+          goToStep(2);
+        });
+
+        $("#toStep3").on("click", function () {
+          var ok = true;
+          // Name
+          if (!$("#bkName").val().trim()) {
+            $("#bkName").addClass("field-error");
+            $("#errName").show();
+            ok = false;
+          } else {
+            $("#bkName").removeClass("field-error");
+            $("#errName").hide();
+          }
+          // Phone
+          var phone = $("#bkPhone").val().trim();
+          if (phone.length < 7) {
+            $("#bkPhone").addClass("field-error");
+            $("#errPhone").show();
+            ok = false;
+          } else {
+            $("#bkPhone").removeClass("field-error");
+            $("#errPhone").hide();
+          }
+          // Email (optional but validate if provided)
+          var email = $("#bkEmail").val().trim();
+          if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+            $("#bkEmail").addClass("field-error");
+            $("#errEmail").show();
+            ok = false;
+          } else {
+            $("#bkEmail").removeClass("field-error");
+            $("#errEmail").hide();
+          }
+          if (ok) {
+            // Update step 3 summary with guest name
+            $("#bkSummaryGuest").text($("#bkName").val().trim() || "—");
+            goToStep(3);
+          }
+        });
+
+        // ── Session persistence (localStorage) ────────────────────
+        var STORAGE_KEY = "app_booking";
+        var BOOKING_STATE_TTL_MS = 24 * 60 * 60 * 1000;
+        var BOOKING_SUCCESS_KEY = "app_booking_success";
+
+        function clearState() {
+          try {
+            var keys = [];
+            for (var i = 0; i < localStorage.length; i++) {
+              var key = localStorage.key(i);
+              if (
+                key &&
+                (key === STORAGE_KEY || key.indexOf("app_") === 0) &&
+                key !== BOOKING_SUCCESS_KEY &&
+                key !== "app_booking_success_data"
+              ) {
+                keys.push(key);
+              }
+            }
+            keys.forEach(function (key) {
+              localStorage.removeItem(key);
+            });
+            sessionStorage.removeItem(BOOKING_SUCCESS_KEY);
+            sessionStorage.removeItem("app_booking_success_data");
+          } catch (e) {}
+        }
+
+        function formatSavedBookingTime(timestamp) {
+          if (!timestamp) return "recently";
+          var date = new Date(Number(timestamp));
+          if (isNaN(date.getTime())) return "recently";
+          return date.toLocaleString([], {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+          });
+        }
+
+        function showSavedBookingNotice(data) {
+          if (!data || !data.savedAt) return;
+          var stepName =
+            data.currentStep === "step2"
+              ? "guest details"
+              : data.currentStep === "step3"
+                ? "payment"
+                : "apartment selection";
+          var text =
+            "We found a saved draft from " +
+            formatSavedBookingTime(data.savedAt) +
+            ". You are continuing from the " +
+            stepName +
+            " step, so please double-check the apartment and dates before confirming.";
+          $("#savedBookingNoticeText").text(text);
+          $("#savedBookingNotice").removeClass("d-none");
+        }
+
+        function saveState() {
+          try {
+            if (window.location.search.indexOf("success=1") !== -1) return;
+            var data = {
+              flatId: $("#bkFlat").val(),
+              checkIn: getCheckInVal(),
+              checkOut: getCheckOutVal(),
+              adults: $("#bkAdults").val(),
+              children: $("#bkChildren").val(),
+              name: $("#bkName").val(),
+              phone: $("#bkPhone").val(),
+              email: $("#bkEmail").val(),
+              requests: $("#bkRequests").val(),
+              source: $("#bkSource").val(),
+              promoCode: state.promoCode,
+              promoType: state.promoType,
+              promoValue: state.promoValue,
+              currentStep: $(".booking-step.active").attr("id") || "step1",
+              savedAt: Date.now(),
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          } catch (e) {}
+        }
+
+        function restoreState() {
+          try {
+            if (window.location.search.indexOf("success=1") !== -1) return;
+            if (sessionStorage.getItem(BOOKING_SUCCESS_KEY) === "1") return;
+            if (window.__appBookingSuccess === true) return;
+            var saved = localStorage.getItem(STORAGE_KEY);
+            if (!saved) return;
+            var data = JSON.parse(saved);
+            var savedAt = Number(data.savedAt || 0);
+            if (!savedAt || Date.now() - savedAt > BOOKING_STATE_TTL_MS) {
+              clearState();
+              return;
+            }
+
+            showSavedBookingNotice(data);
+
+            // Restore dates first — these are in DD/MM/YYYY format from saveState
+            if (data.checkIn) {
+              $("#bkCheckIn").val(data.checkIn);
+              // Sync the date picker's internal state
+              var $ci = $("#bkCheckIn");
+              if ($ci.data("daterangepicker")) {
+                var ciMoment = moment(data.checkIn, "DD/MM/YYYY");
+                if (ciMoment.isValid()) {
+                  $ci.data("daterangepicker").setStartDate(ciMoment);
+                  // Also update the checkout min date
+                  var $co = $("#bkCheckOut");
+                  if ($co.data("daterangepicker")) {
+                    $co.data("daterangepicker").setStartDate(ciMoment);
+                    $co.data("daterangepicker").minDate = ciMoment;
+                    $co.data("daterangepicker").updateView();
+                  }
+                }
+              }
+            }
+            if (data.checkOut) {
+              $("#bkCheckOut").val(data.checkOut);
+              var $co = $("#bkCheckOut");
+              if ($co.data("daterangepicker")) {
+                var coMoment = moment(data.checkOut, "DD/MM/YYYY");
+                if (coMoment.isValid()) {
+                  $co.data("daterangepicker").setStartDate(coMoment);
+                }
+              }
+            }
+            // Reload flats with the restored dates
+            if (data.checkIn && data.checkOut) {
+              var ciISO = toISO(data.checkIn);
+              var coISO = toISO(data.checkOut);
+              loadFlats(ciISO, coISO);
+            }
+
+            if (data.flatId && data.flatId !== "") {
+              // Wait for flats to load, then set the value
+              var checkInterval = setInterval(function () {
+                if ($("#bkFlat option[value='" + data.flatId + "']").length) {
+                  $("#bkFlat").val(data.flatId);
+                  clearInterval(checkInterval);
+                  onFlatChange();
+                  calculateSummary();
+                  // Restore step
+                  if (
+                    data.currentStep === "step2" ||
+                    data.currentStep === "step3"
+                  ) {
+                    if (data.name) $("#bkName").val(data.name);
+                    if (data.phone) $("#bkPhone").val(data.phone);
+                    if (data.email) $("#bkEmail").val(data.email);
+                    if (data.requests) $("#bkRequests").val(data.requests);
+                    if (data.source) $("#bkSource").val(data.source);
+                    if (data.promoCode && !state.promoCode) {
+                      state.promoCode = data.promoCode;
+                      state.promoType = data.promoType || "percent";
+                      state.promoValue = data.promoValue || 0;
+                      if (state.promoCode) {
+                        $("#promoResult")
+                          .removeClass("d-none")
+                          .html(
+                            '<i class="fa-solid fa-circle-check me-2"></i>Promo code <strong>' +
+                              state.promoCode +
+                              "</strong> restored!",
+                          );
+                        calculateSummary();
+                      }
+                    }
+                    if (
+                      data.currentStep === "step3" ||
+                      data.currentStep === "step2"
+                    ) {
+                      // Restore guest details step
+                      if (data.currentStep === "step3") {
+                        goToStep(3);
+                      } else {
+                        goToStep(2);
+                      }
+                    }
+                  }
+                }
+              }, 200);
+              // Stop checking after 10 seconds
+              setTimeout(function () {
+                clearInterval(checkInterval);
+              }, 10000);
+            }
+            if (data.adults) $("#bkAdults").val(data.adults);
+            if (data.children) $("#bkChildren").val(data.children);
+          } catch (e) {}
+        }
+
+        // Save state on form changes
+        function bindSaveEvents() {
+          $(
+            "#bkFlat, #bkAdults, #bkChildren, #bkName, #bkPhone, #bkEmail, #bkRequests, #bkSource",
+          ).on("change", saveState);
+          $("#bkName, #bkPhone, #bkEmail, #bkRequests, #bkPromo").on(
+            "input",
+            saveState,
+          );
+        }
+
+        $("#dismissSavedBookingNotice").on("click", function () {
+          $("#savedBookingNotice").addClass("d-none");
+        });
+
+        // Restart booking — clear saved state and reload the page
+        $("#restartBookingBtn").on("click", function () {
+          $("#restartModal").modal("show");
+        });
+
+        $("#restartConfirmBtn").on("click", function () {
+          clearState();
+          window.location.href = "booking.html";
+        });
+
+        // Payment method toggle
+        $(".payment-method-option").on("click", function () {
+          $(".payment-method-option")
+            .removeClass("active")
+            .find(".fa-circle-check")
+            .hide();
+          $(this).addClass("active");
+          $(this).find(".fa-circle-check").show();
+          var method = $(this).data("method");
+          if (method === "bank") {
+            $("#bankDetails").show();
+            $("#cashDisclaimer").hide();
+          } else {
+            $("#bankDetails").hide();
+            $("#cashDisclaimer").show();
+          }
+        });
+
+        // ── Receipt upload in Step 3 (before booking) ──────────────
+        var uploadedProofUrl = "";
+
+        // File preview for receipt in Step 3
+        $("#bkProofInput").on("change", function () {
+          var file = this.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (e) {
+            $("#bkProofPreviewImg").attr("src", e.target.result);
+            $("#bkProofPreview").removeClass("d-none");
+          };
+          reader.readAsDataURL(file);
+        });
+
+        // Confirm booking — upload receipt first if bank transfer, then create booking
+        $("#confirmBookingBtn").on("click", function () {
+          var btn = $(this);
+          btn.prop("disabled", true);
+          btn.find(".btn-text span").text("Processing...");
+
+          var flatId = $("#bkFlat").val();
+          var ci = getCheckInVal();
+          var co = getCheckOutVal();
+
+          var referralSource = $("#bkSource").val();
+          var specialReqs = $("#bkRequests").val().trim() || "";
+          if (referralSource && referralSource !== "google") {
+            specialReqs =
+              (specialReqs ? specialReqs + " | " : "") +
+              "Referred via: " +
+              referralSource;
+          }
+
+          var paymentMethod = $(".payment-method-option.active").data("method");
+
+          // If bank transfer, require receipt upload
+          if (paymentMethod === "bank") {
+            var file = $("#bkProofInput")[0].files[0];
+            if (!file) {
+              App.toast(
+                "Please upload your payment receipt before confirming.",
+                "error",
+              );
+              btn.prop("disabled", false);
+              btn.find(".btn-text span").text("Confirm Booking");
+              return;
+            }
+            // Upload receipt first
+            var reader = new FileReader();
+            reader.onload = function (e) {
+              var base64Image = e.target.result;
+              // We need a bookingRef to upload — but we don't have one yet.
+              // Strategy: create booking first with paymentMethod=bank_transfer, then upload proof.
+              // But the user wants receipt BEFORE booking. So we'll create booking, then immediately upload.
+              // The booking will have paymentStatus=pending, and the proof will be attached right after.
+              createBookingAndUpload(
+                btn,
+                flatId,
+                ci,
+                co,
+                paymentMethod,
+                specialReqs,
+                base64Image,
+              );
+            };
+            reader.readAsDataURL(file);
+          } else {
+            // Cash — just create booking
+            createBookingAndUpload(
+              btn,
+              flatId,
+              ci,
+              co,
+              paymentMethod,
+              specialReqs,
+              null,
+            );
+          }
+        });
+
+        function createBookingAndUpload(
+          btn,
+          flatId,
+          ci,
+          co,
+          paymentMethod,
+          specialReqs,
+          base64Image,
+        ) {
+          var bookingData = {
+            flatId: flatId,
+            checkIn: toISO(ci),
+            checkOut: toISO(co),
+            adults: parseInt($("#bkAdults").val()),
+            children: parseInt($("#bkChildren").val()),
+            guest: {
+              name: $("#bkName").val().trim(),
+              phone: $("#bkPhone").val().trim(),
+              email: $("#bkEmail").val().trim() || undefined,
+            },
+            source: "web",
+            specialRequests: specialReqs || undefined,
+          };
+          if (state.promoCode) bookingData.promoCode = state.promoCode;
+          if (paymentMethod) {
+            bookingData.paymentMethod =
+              paymentMethod === "bank" ? "bank_transfer" : "cash";
+            bookingData.paymentStatus = "pending";
+          }
+
+          App.post("/bookings", bookingData)
+            .done(function (res) {
+              if (res.success) {
+                var bookingRef = res.data.bookingRef;
+                // If we have a receipt, upload it now before showing success
+                if (base64Image) {
+                  App.post("/bookings/upload-proof", {
+                    bookingRef: bookingRef,
+                    image: base64Image,
+                  }).always(function () {
+                    // Show success regardless of upload outcome
+                    showBookingSuccess(bookingRef);
+                  });
+                } else {
+                  showBookingSuccess(bookingRef);
+                }
+              }
+            })
+            .fail(function (xhr) {
+              btn.prop("disabled", false);
+              btn.find(".btn-text span").text("Confirm Booking");
+              var msg = "Booking failed. Please try again.";
+              try {
+                msg = xhr.responseJSON.error.message;
+              } catch (e) {}
+              App.toast(msg, "error");
+            });
+        }
+
+        function showBookingSuccess(bookingRef) {
+          var paymentMethod =
+            $(".payment-method-option.active").data("method") || "bank";
+          sessionStorage.setItem(BOOKING_SUCCESS_KEY, "1");
+          sessionStorage.setItem(
+            "app_booking_success_data",
+            JSON.stringify({
+              ref: bookingRef,
+              paymentMethod: paymentMethod,
+              paymentStatus: "pending",
+              proofUploaded: false,
+            }),
+          );
+          var url = new URL(window.location.href);
+          url.searchParams.set("success", "1");
+          url.searchParams.set("ref", bookingRef);
+          window.location.assign(url.toString());
+        }
+
+        // Restore state on load
+        restoreState();
+        bindSaveEvents();
+      });
+    </script>
+
+    <!-- Restart Confirmation Modal -->
+    <div
+      class="modal fade"
+      id="restartModal"
+      tabindex="-1"
+      aria-labelledby="restartModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-semibold" id="restartModalLabel">
+              <i class="fas fa-rotate-left me-2 text-danger"></i>Restart Booking
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body pt-2">
+            <p class="mb-0 text-muted">
+              All your current selections will be cleared. This cannot be
+              undone.
+            </p>
+          </div>
+          <div class="modal-footer border-0 pt-0">
+            <button
+              type="button"
+              class="btn btn-outline-secondary rounded-pill"
+              data-bs-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="btn btn-danger rounded-pill"
+              id="restartConfirmBtn"
+            >
+              Yes, Restart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

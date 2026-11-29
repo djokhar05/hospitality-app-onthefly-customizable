@@ -1,0 +1,9 @@
+# Files not needed in the Vercel serverless bundle
+local-dev.ts
+local-dev.mjs
+scripts/
+tests/
+uploads/
+dist/
+.env
+.env.*

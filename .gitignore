@@ -1,0 +1,37 @@
+# ── Dependencies ──────────────────────────────────────────────
+node_modules/
+
+# ── Build output ──────────────────────────────────────────────
+dist/
+build/
+.cdk.out/
+cdk.out/
+
+# ── Vercel local cache ───────────────────────────────────────
+.vercel/
+
+# ── TypeScript compiled output ───────────────────────────────
+*.js.map
+*.d.ts
+
+# ── Environment files ────────────────────────────────────────
+# Never commit real secrets. Keep .env.example files committed.
+.env
+.env.*
+!.env.example
+
+# ── Local uploads (dev only) ─────────────────────────────────
+uploads/
+
+# ── macOS ────────────────────────────────────────────────────
+.DS_Store
+
+# ── Logs ─────────────────────────────────────────────────────
+*.log
+
+# ── CDK ──────────────────────────────────────────────────────
+cdk.context.json
+
+# ── Template assets (downloaded, not source) ─────────────────
+frontend/website/template-docs/
+frontend/website/template-html/
