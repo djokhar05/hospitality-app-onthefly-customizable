@@ -471,19 +471,52 @@
           console.log("Branding endpoint not available, using defaults");
         });
     },
+
+    // ── Load editable content from DB ──────────────────────────────
+    // Elements with data-content-title="pageId.section" get filled with the
+    // content item's title. Elements with data-content-key="pageId.section.key"
+    // get filled with body.key. Data is stored via admin Content Management.
+    loadContent: function () {
+      var self = this;
+      self.get("/content")
+        .done(function (res) {
+          if (!res.success || !res.data) return;
+          var items = res.data.content || res.data.sections || res.data;
+          if (!Array.isArray(items)) return;
+          items.forEach(function (item) {
+            var ps = (item.pageId || "global") + "." + (item.section || "default");
+            if (item.title) {
+              document.querySelectorAll('[data-content-title="' + ps + '"]')
+                .forEach(function (el) { el.textContent = item.title; });
+            }
+            if (item.body && typeof item.body === "object") {
+              Object.keys(item.body).forEach(function (key) {
+                var val = item.body[key];
+                if (typeof val !== "string") return;
+                document.querySelectorAll('[data-content-key="' + ps + "." + key + '"]')
+                  .forEach(function (el) { el.textContent = val; });
+              });
+            }
+          });
+        })
+        .fail(function () {
+          console.log("Content endpoint not available, using defaults");
+        });
+    },
   };
 })(jQuery);
 
-// Auto-load branding and social links on page load
+// Auto-load branding, social links, and editable content on page load
 $(function () {
   document.querySelectorAll("[data-copyright-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });
   if (typeof App !== "undefined") {
     window.hospitalityBrandingReady = App.loadBranding();
+    App.loadContent();
     if (App.loadSocialLinks) {
       App.loadSocialLinks();
     }
   }
 });
-  
+
