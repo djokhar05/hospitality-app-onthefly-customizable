@@ -6,7 +6,7 @@
  * - MONGODB_URI environment variable set
  * - MongoDB Atlas cluster running
  */
-import { MongoClient } from "mongodb";
+import { MongoClient, ObjectId, Int32 } from "mongodb";
 import * as bcrypt from "bcryptjs";
 
 const MONGODB_URI =
@@ -41,26 +41,23 @@ async function seed() {
   // ── 2. Create Sample Flats ───────────────────────────────────
   const flats = [
     {
-      name: "Executive 1-Bedroom Apartment",
-      slug: "executive-1-bedroom",
-      description:
-        "A luxurious one-bedroom apartment with modern furnishings, fully equipped kitchen, and a stunning city view. Perfect for business travelers and couples.",
-      shortDescription: "Modern 1-bedroom with city view",
-      pricePerNight: 45000,
-      capacity: 2,
+      _id: new ObjectId("6b095ffc55c3cdd527b8702f"),
+      name: "Executive Mini Suite",
+      slug: "mini-suite",
+      description: "A luxurious one-bedroom apartment with modern furnishings, fully equipped kitchen, and a stunning city view.",
+      shortDescription: "Modern mini suite with city view",
+      pricePerNight: new Int32(50000),
+      capacity: new Int32(2),
       size: "45 m²",
-      beds: 1,
-      bathrooms: 1,
-      amenities: [
-        "WiFi",
-        "Air Conditioning",
-        "Smart TV",
-        "Kitchen",
-        "Washer",
-        "Safe",
-        "Work Desk",
+      beds: new Int32(1),
+      bathrooms: new Int32(1),
+      amenities: ["WiFi", "Air Conditioning", "Smart TV", "Kitchen", "Washer", "Safe", "Work Desk"],
+      featuredImages: [
+        "https://res.cloudinary.com/r9v71tir/image/upload/v1795975666/bqiuwsutckyyezuctim9.jpg",
+        "https://res.cloudinary.com/r9v71tir/image/upload/v1795975667/gcsmo88gixsoabyjb8ye.jpg",
+        "https://res.cloudinary.com/r9v71tir/image/upload/v1795975667/n1cpwhps6cnueiedm0qj.jpg",
+        "https://res.cloudinary.com/r9v71tir/image/upload/v1795975667/cbnyrq1iptvf0nofdtin.jpg",
       ],
-      featuredImages: ["/images/flats/executive-1.jpg"],
       gallery: [],
       status: "active",
       checkInTime: "14:00",
@@ -69,28 +66,33 @@ async function seed() {
       wifiSSID: "Guest_WiFi",
       wifiPassword: "guest@stay",
       parkingInfo: "Free parking spot #7",
-      createdAt: new Date(),
-      updatedAt: new Date(),
+      roomGallery: {
+        livingArea: { images: ["https://res.cloudinary.com/r9v71tir/image/upload/v1795975682/nhhakvrdwnr1czy5wopw.jpg"] },
+        dining: { images: [] },
+        bedrooms: { "Bedroom 1": { images: ["https://res.cloudinary.com/r9v71tir/image/upload/v1795975696/xtjvwiowcrmukebgpwrl.jpg"] }, "Bedroom 2": { images: [] } },
+        bathrooms: { "Bathroom 1": { images: ["https://res.cloudinary.com/r9v71tir/image/upload/v1795975702/niws6mpte4cbq7cfopjh.jpg"] } },
+      },
+      createdAt: new Date("2026-11-27T10:48:28.044Z"),
+      updatedAt: new Date("2026-11-29T18:08:30.608Z"),
     },
     {
-      name: "Deluxe Studio Apartment",
-      slug: "deluxe-studio",
-      description:
-        "A cozy and stylish studio apartment ideal for solo travelers. Features an open-plan layout with a comfortable sleeping area, kitchenette, and modern bathroom.",
-      shortDescription: "Cozy studio for solo travelers",
-      pricePerNight: 30000,
-      capacity: 1,
+      _id: new ObjectId("6b095ffc55c3cdd527b87030"),
+      name: "Deluxe Standard",
+      slug: "deluxe-standard",
+      description: "A cozy and stylish studio apartment ideal for solo travelers.",
+      shortDescription: "Cozy deluxe standard",
+      pricePerNight: new Int32(70000),
+      capacity: new Int32(1),
       size: "30 m²",
-      beds: 1,
-      bathrooms: 1,
-      amenities: [
-        "WiFi",
-        "Air Conditioning",
-        "Smart TV",
-        "Kitchenette",
-        "Safe",
+      beds: new Int32(1),
+      bathrooms: new Int32(1),
+      amenities: ["WiFi", "Air Conditioning", "Smart TV", "Kitchenette", "Safe"],
+      featuredImages: [
+        "https://res.cloudinary.com/r9v71tir/image/upload/v1795975825/eo3p9gdwuvjdjnoqkyyb.jpg",
+        "https://res.cloudinary.com/r9v71tir/image/upload/v1795975832/gqi4dqmfffrebq5zftcp.jpg",
+        "https://res.cloudinary.com/r9v71tir/image/upload/v1795975844/fxkpmsdkxl8qapwj8rjm.jpg",
+        "https://res.cloudinary.com/r9v71tir/image/upload/v1795975844/eqj2xwawdfvkd4duqu9g.jpg",
       ],
-      featuredImages: ["/images/flats/deluxe-studio.jpg"],
       gallery: [],
       status: "active",
       checkInTime: "14:00",
@@ -99,32 +101,35 @@ async function seed() {
       wifiSSID: "Guest_WiFi",
       wifiPassword: "guest@stay",
       parkingInfo: "Free parking spot #12",
-      createdAt: new Date(),
-      updatedAt: new Date(),
+      roomGallery: {
+        livingArea: { images: ["https://res.cloudinary.com/r9v71tir/image/upload/v1795975851/loivz4eyly3fc5nqmsll.jpg"] },
+        bedrooms: { "Bedroom 1": { images: [
+          "https://res.cloudinary.com/r9v71tir/image/upload/v1795975862/fli4qyo4juzqoh0ousyj.jpg",
+          "https://res.cloudinary.com/r9v71tir/image/upload/v1795975862/wirtjixfng0vhsazyi6u.jpg",
+        ] } },
+        bathrooms: { "Bathroom 1": { images: ["https://res.cloudinary.com/r9v71tir/image/upload/v1795975867/hsutvo1infmxakss1swu.jpg"] } },
+      },
+      createdAt: new Date("2026-11-27T10:48:28.044Z"),
+      updatedAt: new Date("2026-11-29T18:11:10.537Z"),
     },
     {
+      _id: new ObjectId("6b095ffc55c3cdd527b87031"),
       name: "Premium 2-Bedroom Suite",
       slug: "premium-2-bedroom",
-      description:
-        "Our flagship suite with two spacious bedrooms, a large living room, dining area, and a fully equipped modern kitchen. Ideal for families or groups of friends.",
+      description: "Our flagship suite with two spacious bedrooms, a large living room, dining area, and a fully equipped modern kitchen.",
       shortDescription: "Spacious 2-bedroom for families",
-      pricePerNight: 75000,
-      capacity: 4,
+      pricePerNight: new Int32(120000),
+      capacity: new Int32(4),
       size: "75 m²",
-      beds: 2,
-      bathrooms: 2,
-      amenities: [
-        "WiFi",
-        "Air Conditioning",
-        "Smart TV",
-        "Full Kitchen",
-        "Washer/Dryer",
-        "Balcony",
-        "Safe",
-        "Work Desk",
-        "Dining Area",
+      beds: new Int32(2),
+      bathrooms: new Int32(2),
+      amenities: ["WiFi", "Air Conditioning", "Smart TV", "Full Kitchen", "Washer/Dryer", "Balcony", "Safe", "Work Desk", "Dining Area"],
+      featuredImages: [
+        "https://res.cloudinary.com/r9v71tir/image/upload/v1795975248/ym23tiwweyzjjtytco1v.jpg",
+        "https://res.cloudinary.com/r9v71tir/image/upload/v1795975303/u8nbkladzk4pq7sroujk.jpg",
+        "https://res.cloudinary.com/r9v71tir/image/upload/v1795975304/zlqpdmohtw5akifakau6.jpg",
+        "https://res.cloudinary.com/r9v71tir/image/upload/v1795975304/f74ftj3106aslcjxbchp.jpg",
       ],
-      featuredImages: ["/images/flats/premium-2.jpg"],
       gallery: [],
       status: "active",
       checkInTime: "14:00",
@@ -133,8 +138,21 @@ async function seed() {
       wifiSSID: "Guest_WiFi",
       wifiPassword: "guest@stay",
       parkingInfo: "Free parking spot #3",
-      createdAt: new Date(),
-      updatedAt: new Date(),
+      roomGallery: {
+        livingArea: { images: ["https://res.cloudinary.com/r9v71tir/image/upload/v1795975309/ainu4qltpfemhfxudn7h.jpg"] },
+        dining: { images: ["https://res.cloudinary.com/r9v71tir/image/upload/v1795975321/m3zpfkzwfaoonhplikkf.jpg"] },
+        bedrooms: {
+          "Bedroom 1": { images: ["https://res.cloudinary.com/r9v71tir/image/upload/v1795975344/uqhs7woz27rfosiluxqe.jpg"] },
+          "Bedroom 2": { images: [] },
+        },
+        bathrooms: {
+          "Bathroom 1": { images: ["https://res.cloudinary.com/r9v71tir/image/upload/v1795975364/sedmcs79uwov3g4bnbkj.jpg"] },
+          "Bathroom 2": { images: [] },
+        },
+        kitchen: { images: ["https://res.cloudinary.com/r9v71tir/image/upload/v1795975374/hlsnswldyn2o8mbfprf7.jpg"] },
+      },
+      createdAt: new Date("2026-11-27T10:48:28.044Z"),
+      updatedAt: new Date("2026-11-29T18:02:57.633Z"),
     },
   ];
 
@@ -143,7 +161,50 @@ async function seed() {
       .collection("flats")
       .updateOne({ slug: flat.slug }, { $setOnInsert: flat }, { upsert: true });
   }
-  console.log(`✅ ${flats.length} sample flats created`);
+
+  const bookings = [
+    {
+      bookingRef: "MCF-20261127-JSFZ",
+      guest: { name: "Davies Jeffrey", email: "dedon4christ5@gmail.com", phone: "+2348083559178" },
+      flatId: "6b095ffc55c3cdd527b8702f",
+      flatName: "Executive 1-Bedroom Apartment",
+      checkIn: new Date("2026-11-30T00:00:00.000Z"),
+      checkOut: new Date("2026-12-04T00:00:00.000Z"),
+      nights: new Int32(4),
+      basePrice: new Int32(45000),
+      totalPrice: new Int32(180000),
+      discount: new Int32(0),
+      promoCode: null,
+      paymentMethod: "bank_transfer",
+      paymentStatus: "paid",
+      bookingStatus: "pending",
+      source: "web",
+      specialRequests: "",
+      adminNotes: "",
+      extensionRequests: [],
+      actionHistory: [],
+      createdAt: new Date("2026-11-27T12:48:26.577Z"),
+      updatedAt: new Date("2026-11-27T12:48:28.429Z"),
+      trackingOTPHash: "$2a$10$tbCeKHjwU5/ZUezaLBE2Nu8b5xwMMR8.0KEWPHALtnOuyEhfl/cyu",
+      paymentMarkedAt: "2026-11-27T12:48:28.429Z",
+      paymentProofUploadedAt: "2026-11-27T12:48:28.429Z",
+      paymentProofUrl: "http://localhost:3000/uploads/proofs/proof_MCF-20261127-JSFZ_9cb61d68.jpg",
+    },
+  ];
+
+  const testimonials = [
+    { _id: new ObjectId("6b0c36a6e7778588a23d1865"), name: "Gloria Eben", email: "gloria@gmail.com", location: "Lagos", text: "It was amazing staying here, I just couldn't bring myself to leave. lol", rating: new Int32(5), isApproved: true, createdAt: new Date("2026-11-29T14:28:54.689Z") },
+    { _id: new ObjectId("6b0c36f0e7778588a23d1868"), name: "Marvelous Kris", email: "marvel@kris.com", location: "Portharcourt", text: "Booking all the way from PH, arriving and not having to lay 1 complaints is savage. \n\nBelive me, I'm not using anyother place except here for like ever!!!", rating: new Int32(5), isApproved: true, createdAt: new Date("2026-11-29T14:30:08.783Z") },
+    { _id: new ObjectId("6b0c3730e7778588a23d186a"), name: "Chibuzor Adon", email: "chichi@yahoo.com", location: "Abuja", text: "I can't stress it enough, you guys are just absolutely wonderful.", rating: new Int32(2), isApproved: true, createdAt: new Date("2026-11-29T14:31:12.067Z") },
+  ];
+
+  await db.collection("flats").deleteMany({});
+  await db.collection("flats").insertMany(flats);
+  await db.collection("bookings").deleteMany({});
+  await db.collection("bookings").insertMany(bookings);
+  await db.collection("testimonials").deleteMany({});
+  await db.collection("testimonials").insertMany(testimonials);
+  console.log(`✅ Replaced ${flats.length} flats, ${bookings.length} booking, and ${testimonials.length} testimonials`);
 
   // ── 3. Create Default Settings ───────────────────────────────
   const settings = [
