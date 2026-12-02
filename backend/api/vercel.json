@@ -26,6 +26,16 @@
     {
       "source": "/prod/:path*",
       "destination": "/api/prod/:path*"
+    },
+    {
+      "source": "/scheduler",
+      "destination": "/api/scheduler"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/scheduler",
+      "schedule": "0 8 * * *"
     }
   ]
 }

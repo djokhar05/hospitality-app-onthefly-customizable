@@ -17,6 +17,7 @@
  */
 
 import { HANDLER_MODULES, matchRoute } from '../vercel/routes.generated';
+import { verifyAccessToken } from '../lib/auth';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -33,6 +34,16 @@ const CORS_HEADERS = {
  * replace it with the destination path.
  */
 function resolvePath(req: any): string {
+  const url = typeof req.url === 'string' ? req.url : '';
+  const urlPath = url.split('?')[0];
+
+  if (urlPath && urlPath !== '/') {
+    const pathname = urlPath.startsWith('/api/')
+      ? urlPath.slice(4)
+      : urlPath;
+    return pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+  }
+
   const raw = req.query?.route;
   const segments = Array.isArray(raw) ? raw : raw ? [raw] : [];
   const pathname = '/' + segments.map((s: string) => String(s)).join('/');
@@ -72,19 +83,22 @@ function resolveBody(req: any): any {
  * `event.requestContext.authorizer`.
  */
 function resolveAuthorizer(headers: Record<string, any>): Record<string, any> {
-  const authHeader: string = headers['authorization'] || headers['Authorization'] || '';
+  const authHeader: string =
+    String(headers['authorization'] || headers['Authorization'] || '').trim();
   const authorizer: Record<string, any> = {};
   if (!authHeader) return authorizer;
 
   try {
-    const token = String(authHeader).replace('Bearer ', '');
-    const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString());
+    if (!/^Bearer\s+/i.test(authHeader)) return authorizer;
+    const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+    const payload = verifyAccessToken(token);
     authorizer.adminId = payload.sub;
     authorizer.email = payload.email;
+    authorizer.name = payload.name || '';
     authorizer.role = payload.role;
     authorizer.permissions = payload.permissions || [];
   } catch {
-    // Invalid/expired token → empty authorizer, handlers will return 401.
+    // Invalid or expired tokens produce an empty authorizer.
   }
   return authorizer;
 }
@@ -140,6 +154,34 @@ export default async function handler(req: any, res: any) {
       timestamp: new Date().toISOString(),
     });
     return;
+  }
+
+  // ── Scheduler authorization ─────────────────────────────────
+  // Vercel Cron supplies CRON_SECRET as a Bearer token. Signed-in
+  // super admins may also invoke the job manually.
+  if (method === 'POST' && routePath === '/scheduler') {
+    const cronSecret = process.env.CRON_SECRET;
+    const authHeader = String(
+      (req.headers || {})['authorization'] ||
+      (req.headers || {})['Authorization'] ||
+      '',
+    ).trim();
+    const cronAuthorized =
+      !!cronSecret &&
+      /^Bearer\s+/i.test(authHeader) &&
+      authHeader.replace(/^Bearer\s+/i, '').trim() === cronSecret;
+
+    const verifiedAuthorizer = resolveAuthorizer(req.headers || {});
+    const adminAuthorized = verifiedAuthorizer.role === 'super_admin';
+
+    if (!cronAuthorized && !adminAuthorized) {
+      sendJson(res, 401, {
+        success: false,
+        error: { message: 'Unauthorized' },
+        timestamp: new Date().toISOString(),
+      });
+      return;
+    }
   }
 
   // ── Route lookup ────────────────────────────────────────────
