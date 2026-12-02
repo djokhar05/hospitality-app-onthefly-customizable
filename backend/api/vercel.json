@@ -15,5 +15,7 @@
       "source": "/prod/:path*",
       "destination": "/api/prod/:path*"
     }
-  ]
+  ],
+  "outputDirectory": ".",
+  "buildCommand": ""
 }
