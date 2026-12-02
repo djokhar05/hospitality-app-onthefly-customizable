@@ -34,6 +34,11 @@ const CORS_HEADERS = {
  * replace it with the destination path.
  */
 function resolvePath(req: any): string {
+  if (typeof req.query?.__apiPath === 'string') {
+    const pathname = req.query.__apiPath;
+    return pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+  }
+
   const url = typeof req.url === 'string' ? req.url : '';
   const urlPath = url.split('?')[0];
 

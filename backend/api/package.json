@@ -8,6 +8,8 @@
     "watch": "tsc -w",
     "test": "jest",
     "dev": "tsx watch local-dev.ts",
+    "seed": "NODE_PATH=$PWD/node_modules node --env-file=.env ../scripts/seed.js",
+    "seed:ts": "NODE_OPTIONS='--env-file=.env' NODE_PATH=$PWD/node_modules tsx ../scripts/seed.ts",
     "gen:routes": "node scripts/generate-routes.mjs"
   },
   "dependencies": {

@@ -24,6 +24,22 @@
       "destination": "/api"
     },
     {
+      "source": "/prod/auth/login",
+      "destination": "/api?__apiPath=/prod/auth/login"
+    },
+    {
+      "source": "/prod/auth/refresh",
+      "destination": "/api?__apiPath=/prod/auth/refresh"
+    },
+    {
+      "source": "/prod/auth/logout",
+      "destination": "/api?__apiPath=/prod/auth/logout"
+    },
+    {
+      "source": "/prod/auth/me",
+      "destination": "/api?__apiPath=/prod/auth/me"
+    },
+    {
       "source": "/prod/:path*",
       "destination": "/api/:path*"
     }
