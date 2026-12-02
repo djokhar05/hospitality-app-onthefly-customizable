@@ -128,7 +128,15 @@ export default async function handler(req: any, res: any) {
   const pathname = resolvePath(req);
 
   // Health endpoints make the deployed base URL immediately testable.
-  if (method === 'GET' && (pathname === '/health' || pathname === '/healthz' || pathname === '/api/healthz')) {
+  if (
+    method === 'GET' &&
+    (
+      pathname === '/' ||
+      pathname === '/health' ||
+      pathname === '/healthz' ||
+      pathname === '/api/healthz'
+    )
+  ) {
     sendJson(res, 200, {
       status: 'ok',
       service: 'hospitality-api',
