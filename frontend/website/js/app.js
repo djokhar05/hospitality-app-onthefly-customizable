@@ -105,25 +105,28 @@
   // otherwise use the `api.` subdomain of the current host (produces
   // https://api.example.com when serving from example.com). This avoids
   // hard-coded execute-api hostnames and keeps CSP-friendly custom-domain calls.
-  //
-  // ── Dev / preview hosting ──────────────────────────────────────
-  // Any *.onrender.com or *.vercel.app host has no `api.` subdomain, so set
-  // DEV_API_BASE to the dev API URL (see RENDER.md). Leave it as "" for
-  // production — the api.<domain> detection below then applies.
-  var DEV_API_BASE = "https://hospitality-api-dev.onrender.com/prod";
-
   var API_BASE =
     window.APP_API ||
     (function () {
       var host = window.location.hostname || "";
-      if (DEV_API_BASE && (host.endsWith(".onrender.com") || host.endsWith(".vercel.app")))
-        return DEV_API_BASE;
+      var proto = window.location.protocol === "http:" ? "http:" : "https:";
+
+      // Local dev
       if (host === "localhost" || host === "127.0.0.1")
         return "http://localhost:3000";
-      var proto = window.location.protocol === "http:" ? "http:" : "https:";
-      // If already on an `api.` host, use it directly
+
+      // Render: website host -> api host
+      if (host.endsWith(".onrender.com"))
+        return proto + "//" + host.replace("website", "api") + "/prod";
+
+      // Vercel: same pattern
+      if (host.endsWith(".vercel.app"))
+        return proto + "//" + host.replace("website", "api") + "/prod";
+
+      // Production: if already on an `api.` subdomain
       if (host.startsWith("api.")) return proto + "//" + host;
-      // Otherwise, use api.<current-host>
+
+      // Otherwise, use api.<current-domain>
       return proto + "//" + "api." + host;
     })();
 
