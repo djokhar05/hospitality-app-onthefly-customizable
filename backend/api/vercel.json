@@ -21,11 +21,11 @@
     },
     {
       "source": "/prod",
-      "destination": "/api/prod"
+      "destination": "/api"
     },
     {
       "source": "/prod/:path*",
-      "destination": "/api/prod/:path*"
+      "destination": "/api/:path*"
     },
     {
       "source": "/scheduler",
