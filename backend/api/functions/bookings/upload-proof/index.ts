@@ -7,6 +7,7 @@ import { getDb } from '../../../lib/db';
 import { success, error, serverError, parseBody } from '../../../lib/responses';
 import { v4 as uuidv4 } from 'uuid';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
+import * as fs from 'fs';
 import * as path from 'path';
 import { notifyInfo } from '../../../lib/email';
 import { IS_CONFIGURED as IS_CLOUDINARY, uploadBase64Image } from '../../../lib/cloudinary';
