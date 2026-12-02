@@ -1,7 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "buildCommand": null,
   "functions": {
     "api/[...route].ts": {
       "memory": 1024,
@@ -9,7 +7,13 @@
     }
   },
   "rewrites": [
-    { "source": "/prod", "destination": "/api/prod" },
-    { "source": "/prod/:path*", "destination": "/api/prod/:path*" }
+    {
+      "source": "/prod",
+      "destination": "/api/prod"
+    },
+    {
+      "source": "/prod/:path*",
+      "destination": "/api/prod/:path*"
+    }
   ]
 }
