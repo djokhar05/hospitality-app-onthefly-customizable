@@ -28,45 +28,46 @@ import * as h14 from '../functions/bookings/list/index';
 import * as h15 from '../functions/bookings/mark-paid/index';
 import * as h16 from '../functions/bookings/update-status/index';
 import * as h17 from '../functions/bookings/upload-proof/index';
-import * as h18 from '../functions/content/get/index';
-import * as h19 from '../functions/content/update/index';
-import * as h20 from '../functions/extensions/confirm/index';
-import * as h21 from '../functions/extensions/create/index';
-import * as h22 from '../functions/extensions/mark-paid/index';
-import * as h23 from '../functions/finance/stats/index';
-import * as h24 from '../functions/flats/create/index';
-import * as h25 from '../functions/flats/delete/index';
-import * as h26 from '../functions/flats/freeup-check/index';
-import * as h27 from '../functions/flats/freeup/index';
-import * as h28 from '../functions/flats/get/index';
-import * as h29 from '../functions/flats/list/index';
-import * as h30 from '../functions/flats/update/index';
-import * as h31 from '../functions/gallery/delete/index';
-import * as h32 from '../functions/gallery/list/index';
-import * as h33 from '../functions/gallery/update/index';
-import * as h34 from '../functions/gallery/upload/index';
-import * as h35 from '../functions/guests/dashboard/index';
-import * as h36 from '../functions/guests/login/index';
-import * as h37 from '../functions/guests/register/index';
-import * as h38 from '../functions/housekeeping/today/index';
-import * as h39 from '../functions/housekeeping/update/index';
-import * as h40 from '../functions/inquiries/list/index';
-import * as h41 from '../functions/inquiries/submit/index';
-import * as h42 from '../functions/inquiries/update-status/index';
-import * as h43 from '../functions/promo-codes/create/index';
-import * as h44 from '../functions/promo-codes/list/index';
-import * as h45 from '../functions/promo-codes/validate/index';
-import * as h46 from '../functions/scheduler/index';
-import * as h47 from '../functions/settings/bank-details/index';
-import * as h48 from '../functions/settings/get/index';
-import * as h49 from '../functions/settings/social/index';
-import * as h50 from '../functions/settings/update/index';
-import * as h51 from '../functions/testimonials/list/index';
-import * as h52 from '../functions/testimonials/moderate/index';
-import * as h53 from '../functions/testimonials/submit/index';
-import * as h54 from '../functions/tracking/request-otp/index';
-import * as h55 from '../functions/tracking/verify-otp/index';
-import * as h56 from '../functions/upload/index';
+import * as h18 from '../functions/branding/get/index';
+import * as h19 from '../functions/content/get/index';
+import * as h20 from '../functions/content/update/index';
+import * as h21 from '../functions/extensions/confirm/index';
+import * as h22 from '../functions/extensions/create/index';
+import * as h23 from '../functions/extensions/mark-paid/index';
+import * as h24 from '../functions/finance/stats/index';
+import * as h25 from '../functions/flats/create/index';
+import * as h26 from '../functions/flats/delete/index';
+import * as h27 from '../functions/flats/freeup-check/index';
+import * as h28 from '../functions/flats/freeup/index';
+import * as h29 from '../functions/flats/get/index';
+import * as h30 from '../functions/flats/list/index';
+import * as h31 from '../functions/flats/update/index';
+import * as h32 from '../functions/gallery/delete/index';
+import * as h33 from '../functions/gallery/list/index';
+import * as h34 from '../functions/gallery/update/index';
+import * as h35 from '../functions/gallery/upload/index';
+import * as h36 from '../functions/guests/dashboard/index';
+import * as h37 from '../functions/guests/login/index';
+import * as h38 from '../functions/guests/register/index';
+import * as h39 from '../functions/housekeeping/today/index';
+import * as h40 from '../functions/housekeeping/update/index';
+import * as h41 from '../functions/inquiries/list/index';
+import * as h42 from '../functions/inquiries/submit/index';
+import * as h43 from '../functions/inquiries/update-status/index';
+import * as h44 from '../functions/promo-codes/create/index';
+import * as h45 from '../functions/promo-codes/list/index';
+import * as h46 from '../functions/promo-codes/validate/index';
+import * as h47 from '../functions/scheduler/index';
+import * as h48 from '../functions/settings/bank-details/index';
+import * as h49 from '../functions/settings/get/index';
+import * as h50 from '../functions/settings/social/index';
+import * as h51 from '../functions/settings/update/index';
+import * as h52 from '../functions/testimonials/list/index';
+import * as h53 from '../functions/testimonials/moderate/index';
+import * as h54 from '../functions/testimonials/submit/index';
+import * as h55 from '../functions/tracking/request-otp/index';
+import * as h56 from '../functions/tracking/verify-otp/index';
+import * as h57 from '../functions/upload/index';
 
 export interface RouteEntry {
   file: string;
@@ -93,45 +94,46 @@ export const HANDLER_MODULES: Record<string, any> = {
   './functions/bookings/mark-paid/index.ts': h15,
   './functions/bookings/update-status/index.ts': h16,
   './functions/bookings/upload-proof/index.ts': h17,
-  './functions/content/get/index.ts': h18,
-  './functions/content/update/index.ts': h19,
-  './functions/extensions/confirm/index.ts': h20,
-  './functions/extensions/create/index.ts': h21,
-  './functions/extensions/mark-paid/index.ts': h22,
-  './functions/finance/stats/index.ts': h23,
-  './functions/flats/create/index.ts': h24,
-  './functions/flats/delete/index.ts': h25,
-  './functions/flats/freeup-check/index.ts': h26,
-  './functions/flats/freeup/index.ts': h27,
-  './functions/flats/get/index.ts': h28,
-  './functions/flats/list/index.ts': h29,
-  './functions/flats/update/index.ts': h30,
-  './functions/gallery/delete/index.ts': h31,
-  './functions/gallery/list/index.ts': h32,
-  './functions/gallery/update/index.ts': h33,
-  './functions/gallery/upload/index.ts': h34,
-  './functions/guests/dashboard/index.ts': h35,
-  './functions/guests/login/index.ts': h36,
-  './functions/guests/register/index.ts': h37,
-  './functions/housekeeping/today/index.ts': h38,
-  './functions/housekeeping/update/index.ts': h39,
-  './functions/inquiries/list/index.ts': h40,
-  './functions/inquiries/submit/index.ts': h41,
-  './functions/inquiries/update-status/index.ts': h42,
-  './functions/promo-codes/create/index.ts': h43,
-  './functions/promo-codes/list/index.ts': h44,
-  './functions/promo-codes/validate/index.ts': h45,
-  './functions/scheduler/index.ts': h46,
-  './functions/settings/bank-details/index.ts': h47,
-  './functions/settings/get/index.ts': h48,
-  './functions/settings/social/index.ts': h49,
-  './functions/settings/update/index.ts': h50,
-  './functions/testimonials/list/index.ts': h51,
-  './functions/testimonials/moderate/index.ts': h52,
-  './functions/testimonials/submit/index.ts': h53,
-  './functions/tracking/request-otp/index.ts': h54,
-  './functions/tracking/verify-otp/index.ts': h55,
-  './functions/upload/index.ts': h56,
+  './functions/branding/get/index.ts': h18,
+  './functions/content/get/index.ts': h19,
+  './functions/content/update/index.ts': h20,
+  './functions/extensions/confirm/index.ts': h21,
+  './functions/extensions/create/index.ts': h22,
+  './functions/extensions/mark-paid/index.ts': h23,
+  './functions/finance/stats/index.ts': h24,
+  './functions/flats/create/index.ts': h25,
+  './functions/flats/delete/index.ts': h26,
+  './functions/flats/freeup-check/index.ts': h27,
+  './functions/flats/freeup/index.ts': h28,
+  './functions/flats/get/index.ts': h29,
+  './functions/flats/list/index.ts': h30,
+  './functions/flats/update/index.ts': h31,
+  './functions/gallery/delete/index.ts': h32,
+  './functions/gallery/list/index.ts': h33,
+  './functions/gallery/update/index.ts': h34,
+  './functions/gallery/upload/index.ts': h35,
+  './functions/guests/dashboard/index.ts': h36,
+  './functions/guests/login/index.ts': h37,
+  './functions/guests/register/index.ts': h38,
+  './functions/housekeeping/today/index.ts': h39,
+  './functions/housekeeping/update/index.ts': h40,
+  './functions/inquiries/list/index.ts': h41,
+  './functions/inquiries/submit/index.ts': h42,
+  './functions/inquiries/update-status/index.ts': h43,
+  './functions/promo-codes/create/index.ts': h44,
+  './functions/promo-codes/list/index.ts': h45,
+  './functions/promo-codes/validate/index.ts': h46,
+  './functions/scheduler/index.ts': h47,
+  './functions/settings/bank-details/index.ts': h48,
+  './functions/settings/get/index.ts': h49,
+  './functions/settings/social/index.ts': h50,
+  './functions/settings/update/index.ts': h51,
+  './functions/testimonials/list/index.ts': h52,
+  './functions/testimonials/moderate/index.ts': h53,
+  './functions/testimonials/submit/index.ts': h54,
+  './functions/tracking/request-otp/index.ts': h55,
+  './functions/tracking/verify-otp/index.ts': h56,
+  './functions/upload/index.ts': h57,
 };
 
 /** Same shape as the ROUTES table in local-dev.ts. */
@@ -176,6 +178,7 @@ export const ROUTES: Record<string, string> = {
   'PUT /settings': './functions/settings/update/index.ts',
   'GET /settings/bank-details': './functions/settings/bank-details/index.ts',
   'GET /settings/social': './functions/settings/social/index.ts',
+  'GET /branding': './functions/branding/get/index.ts',
   'GET /inquiries': './functions/inquiries/list/index.ts',
   'POST /inquiries': './functions/inquiries/submit/index.ts',
   'PUT /inquiries/{id}': './functions/inquiries/update-status/index.ts',
@@ -240,5 +243,5 @@ export function matchRoute(method: string, url: string): RouteEntry | null {
   return null;
 }
 
-export const ROUTE_COUNT = 63;
-export const HANDLER_COUNT = 57;
+export const ROUTE_COUNT = 64;
+export const HANDLER_COUNT = 58;

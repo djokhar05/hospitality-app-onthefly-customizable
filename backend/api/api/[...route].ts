@@ -112,6 +112,17 @@ export default async function handler(req: any, res: any) {
 
   const method = (req.method || 'GET').toUpperCase();
   const pathname = resolvePath(req);
+
+  // Health endpoints make the deployed base URL immediately testable.
+  if (method === 'GET' && (pathname === '/health' || pathname === '/healthz' || pathname === '/api/healthz')) {
+    sendJson(res, 200, {
+      status: 'ok',
+      service: 'hospitality-api',
+      timestamp: new Date().toISOString(),
+    });
+    return;
+  }
+
   // Route paths are declared without the API Gateway stage prefix.
   const routePath = pathname.startsWith('/prod')
     ? pathname.slice(5) || '/'

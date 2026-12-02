@@ -8,6 +8,18 @@
   },
   "rewrites": [
     {
+      "source": "/",
+      "destination": "/api/healthz"
+    },
+    {
+      "source": "/health",
+      "destination": "/api/healthz"
+    },
+    {
+      "source": "/healthz",
+      "destination": "/api/healthz"
+    },
+    {
       "source": "/prod",
       "destination": "/api/prod"
     },
@@ -15,7 +27,5 @@
       "source": "/prod/:path*",
       "destination": "/api/prod/:path*"
     }
-  ],
-  "outputDirectory": ".",
-  "buildCommand": ""
+  ]
 }
