@@ -78,6 +78,14 @@
       "destination": "/api/settings/bank-details"
     },
     {
+      "source": "/prod/tracking/request-otp",
+      "destination": "/api/tracking/request-otp"
+    },
+    {
+      "source": "/prod/tracking/verify-otp",
+      "destination": "/api/tracking/verify-otp"
+    },
+    {
       "source": "/prod/bookings/:id",
       "destination": "/api/bookings/:id"
     },
