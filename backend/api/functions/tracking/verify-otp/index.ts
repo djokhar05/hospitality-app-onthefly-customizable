@@ -2,7 +2,7 @@
  * POST /tracking/verify-otp — Verify OTP and return booking details.
  */
 import { getDb } from '../../../lib/db';
-import { getRedis, getOtp, getOtpAttempts, incrementOtpAttempts, deleteOtp, setDeviceActionApproval } from '../../../lib/redis';
+import { getRedis, getOtp, getOtpAttempts, incrementOtpAttempts, deleteOtp, setDeviceActionApproval, getDeviceActionApproval } from '../../../lib/redis';
 import { success, error, serverError, parseBody, notFound, unauthorized } from '../../../lib/responses';
 import { verifyOtp, hashOtp } from '../../../lib/auth';
 import { verifyOtpSchema } from '../../../lib/validators';
@@ -24,8 +24,9 @@ export const handler = async (event: any) => {
     const approvalKey = `${bookingRef}:${actionName}:${deviceKey}`;
 
     const isDevMode = process.env.NODE_ENV === 'development' || process.env.ALLOW_ANY_OTP === 'true';
+    const alreadyApproved = await getDeviceActionApproval(approvalKey);
 
-    if (isDevMode) {
+    if (isDevMode || alreadyApproved) {
       await deleteOtp(`tracking:${bookingRef}`);
     } else {
       const attempts = await getOtpAttempts(`tracking:${bookingRef}`);

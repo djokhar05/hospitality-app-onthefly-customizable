@@ -552,10 +552,23 @@
             .done(function (res) {
               var data = res && res.data ? res.data : res;
               if (data && data.deviceApproved) {
-                App.toast(
-                  "This device is already approved for this action for one hour.",
-                  "success",
-                );
+                var approved = getOtpApproval(actionName, bookingRef);
+                App.post("/tracking/verify-otp", {
+                  bookingRef: bookingRef,
+                  otp: approved ? approved.otp : "000000",
+                  action: actionName,
+                  deviceId: deviceId,
+                })
+                  .done(function (verifyRes) {
+                    if (verifyRes.success) {
+                      $("#trackRefStep").addClass("d-none");
+                      $("#trackOtpStep").addClass("d-none");
+                      renderBooking(verifyRes.data);
+                    }
+                  })
+                  .fail(function () {
+                    App.toast("Unable to restore approved booking access.", "error");
+                  });
                 return;
               }
               $("#trackRefStep").addClass("d-none");
@@ -613,7 +626,7 @@
             .done(function (res) {
               if (res.success) {
                 setOtpApproval(
-                  "track_booking_details",
+                  "view_booking_details",
                   bookingRef,
                   otp,
                   60 * 60 * 1000,
@@ -672,10 +685,22 @@
           }).done(function (res) {
             var data = res && res.data ? res.data : res;
             if (data && data.deviceApproved) {
-              App.toast(
-                "This device is already approved for this action for one hour.",
-                "success",
-              );
+              var approved = getOtpApproval(actionName, bookingRef);
+              App.post("/tracking/verify-otp", {
+                bookingRef: bookingRef,
+                otp: approved ? approved.otp : "000000",
+                action: actionName,
+                deviceId: deviceId,
+              })
+                .done(function (verifyRes) {
+                  if (verifyRes.success) {
+                    $("#trackOtpStep").addClass("d-none");
+                    renderBooking(verifyRes.data);
+                  }
+                })
+                .fail(function () {
+                  App.toast("Unable to restore approved booking access.", "error");
+                });
               return;
             }
             $("#otpError").addClass("d-none");
