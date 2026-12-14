@@ -186,6 +186,10 @@
                     We've sent a 6-digit code to your email. It expires in 5
                     minutes.
                   </p>
+                  <div
+                    id="devOtpNotice"
+                    class="alert alert-warning rounded-4 py-3 px-3 mb-4 d-none"
+                  ></div>
                   <div class="d-flex justify-content-center mb-4">
                     <input
                       type="text"
@@ -546,7 +550,8 @@
             deviceId: deviceId,
           })
             .done(function (res) {
-              if (res && res.deviceApproved) {
+              var data = res && res.data ? res.data : res;
+              if (data && data.deviceApproved) {
                 App.toast(
                   "This device is already approved for this action for one hour.",
                   "success",
@@ -555,6 +560,17 @@
               }
               $("#trackRefStep").addClass("d-none");
               $("#trackOtpStep").removeClass("d-none");
+              if (data && data.otpCode) {
+                $("#devOtpNotice")
+                  .removeClass("d-none")
+                  .html(
+                    "<strong>Development code:</strong> " +
+                      data.otpCode +
+                      "<br><small>Shown only in development.</small>",
+                  );
+              } else {
+                $("#devOtpNotice").addClass("d-none").empty();
+              }
               App.toast("Verification code sent to your email", "success");
             })
             .fail(function (xhr) {
@@ -654,7 +670,8 @@
             action: actionName,
             deviceId: deviceId,
           }).done(function (res) {
-            if (res && res.deviceApproved) {
+            var data = res && res.data ? res.data : res;
+            if (data && data.deviceApproved) {
               App.toast(
                 "This device is already approved for this action for one hour.",
                 "success",
@@ -662,6 +679,17 @@
               return;
             }
             $("#otpError").addClass("d-none");
+            if (data && data.otpCode) {
+              $("#devOtpNotice")
+              .removeClass("d-none")
+              .html(
+                "<strong>Development code:</strong> " +
+                  data.otpCode +
+                  "<br><small>Shown only in development.</small>",
+              );
+            } else {
+              $("#devOtpNotice").addClass("d-none").empty();
+            }
             App.toast("New code sent!", "success");
             $(".otp-input").val("").first().focus();
           });
@@ -671,6 +699,7 @@
           e.preventDefault();
           $("#trackOtpStep").addClass("d-none");
           $("#trackRefStep").removeClass("d-none");
+          $("#devOtpNotice").addClass("d-none").empty();
         });
 
         // Render booking details
