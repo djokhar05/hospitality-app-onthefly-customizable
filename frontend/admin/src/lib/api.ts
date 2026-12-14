@@ -1,6 +1,27 @@
 import axios from 'axios';
 
-const API_BASE = import.meta.env.VITE_API_URL || 'https://api.yourcompany.com/prod';
+function getDefaultApiBase(): string {
+  if (typeof window === 'undefined') return 'https://api.yourcompany.com/prod';
+
+  const host = window.location.hostname;
+  const protocol = window.location.protocol === 'http:' ? 'http:' : 'https:';
+
+  if (host === 'localhost' || host === '127.0.0.1') {
+    return 'http://localhost:3000/prod';
+  }
+
+  if (host.endsWith('.onrender.com')) {
+    return 'https://hospitality-api-dev.onrender.com/prod';
+  }
+
+  if (host.endsWith('.vercel.app')) {
+    return 'https://hospitality-api-demo.vercel.app/prod';
+  }
+
+  return `${protocol}//api.${host}/prod`;
+}
+
+const API_BASE = import.meta.env.VITE_API_URL || getDefaultApiBase();
 
 const api = axios.create({
   baseURL: API_BASE,

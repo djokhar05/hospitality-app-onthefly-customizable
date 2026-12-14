@@ -115,13 +115,13 @@
       if (host === "localhost" || host === "127.0.0.1")
         return "http://localhost:3000";
 
-      // Render: website host -> api host
+      // Render backend
       if (host.endsWith(".onrender.com"))
-        return proto + "//" + host.replace("website", "api") + "/prod";
+        return "https://hospitality-api-dev.onrender.com/prod";
 
-      // Vercel: same pattern
+      // Vercel backend
       if (host.endsWith(".vercel.app"))
-        return proto + "//" + host.replace("website", "api") + "/prod";
+        return "https://hospitality-api-demo.vercel.app/prod";
 
       // Production: if already on an `api.` subdomain
       if (host.startsWith("api.")) return proto + "//" + host;
