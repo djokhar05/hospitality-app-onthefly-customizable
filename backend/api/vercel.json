@@ -116,6 +116,14 @@
     {
       "source": "/api/tracking/verify-otp",
       "destination": "/api/[...route]?__apiPath=/tracking/verify-otp"
+    },
+    {
+      "source": "/api/bookings/:id",
+      "destination": "/api/[...route]?__apiPath=/bookings/:id"
+    },
+    {
+      "source": "/api/bookings/:id/invoice",
+      "destination": "/api/[...route]?__apiPath=/bookings/:id/invoice"
     }
   ],
   "crons": [
