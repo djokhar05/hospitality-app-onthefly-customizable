@@ -100,6 +100,22 @@
     {
       "source": "/prod/:path*",
       "destination": "/api/:path*"
+    },
+    {
+      "source": "/api/flats/:id",
+      "destination": "/api/[...route]?__apiPath=/flats/:id"
+    },
+    {
+      "source": "/api/settings/social",
+      "destination": "/api/[...route]?__apiPath=/settings/social"
+    },
+    {
+      "source": "/api/tracking/request-otp",
+      "destination": "/api/[...route]?__apiPath=/tracking/request-otp"
+    },
+    {
+      "source": "/api/tracking/verify-otp",
+      "destination": "/api/[...route]?__apiPath=/tracking/verify-otp"
     }
   ],
   "crons": [
