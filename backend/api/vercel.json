@@ -6,6 +6,24 @@
       "maxDuration": 30
     }
   },
+  "headers": [
+    {
+      "source": "/prod/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, POST, PUT, PATCH, DELETE, OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, Authorization, Idempotency-Key, X-Requested-With, X-Tracking-Ref" }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, POST, PUT, PATCH, DELETE, OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, Authorization, Idempotency-Key, X-Requested-With, X-Tracking-Ref" }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/",
@@ -38,6 +56,38 @@
     {
       "source": "/prod/auth/me",
       "destination": "/api/auth/me"
+    },
+    {
+      "source": "/prod/flats/:id",
+      "destination": "/api/flats/:id"
+    },
+    {
+      "source": "/prod/flats/:id/freeup-check",
+      "destination": "/api/flats/:id/freeup-check"
+    },
+    {
+      "source": "/prod/flats/:id/freeup",
+      "destination": "/api/flats/:id/freeup"
+    },
+    {
+      "source": "/prod/settings/social",
+      "destination": "/api/settings/social"
+    },
+    {
+      "source": "/prod/settings/bank-details",
+      "destination": "/api/settings/bank-details"
+    },
+    {
+      "source": "/prod/bookings/:id",
+      "destination": "/api/bookings/:id"
+    },
+    {
+      "source": "/prod/bookings/:id/invoice",
+      "destination": "/api/bookings/:id/invoice"
+    },
+    {
+      "source": "/prod/bookings/:id/status",
+      "destination": "/api/bookings/:id/status"
     },
     {
       "source": "/prod/:path*",
